@@ -2,16 +2,9 @@ export type AttendanceListId = string | number
 export type StudentId = string | number
 export type EmptyResponse = Record<string, never>
 
-export type MeetingMode =
-    | "intramural"
-    | "remote"
-    | "hybrid"
+export type MeetingMode = "intramural" | "remote" | "hybrid"
 
-export type AttendanceMode =
-    | "intramural"
-    | "remote"
-    | "justified_absence"
-    | "absence"
+export type AttendanceMode = "intramural" | "remote" | "justified_absence" | "absence"
 
 export interface AttendanceEntry {
     student?: Record<string, unknown>
@@ -32,14 +25,10 @@ export interface CreatedAttendanceList {
     list_id: AttendanceListId
 }
 
-export type AttendanceEntryFields =
-    | keyof AttendanceEntry
-    | `student[${string}]`
+export type AttendanceEntryFields = keyof AttendanceEntry | `student[${string}]`
 
 export type AttendanceListFields =
-    | keyof AttendanceList
-    | `course_unit[${string}]`
-    | `owner[${string}]`
+    keyof AttendanceList | `course_unit[${string}]` | `owner[${string}]`
 
 export interface GetAttendanceOptions {
     listId: AttendanceListId
@@ -127,3 +116,5 @@ export interface UpdateAttendanceParams {
 export interface UserAttendanceListsParams {
     fields?: readonly AttendanceListFields[]
 }
+
+export type * from "@/services/attendance/types/expanded"

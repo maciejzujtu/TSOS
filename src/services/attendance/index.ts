@@ -1,6 +1,6 @@
-export { AttendanceService } from '@/services/attendance/service'
-export { attendanceEndpoints } from '@/services/attendance/endpoints'
-export type { AttendanceEndpoints } from '@/services/attendance/endpoints'
+export { AttendanceService } from "@/services/attendance/service"
+export { attendanceEndpoints } from "@/services/attendance/endpoints"
+export type { AttendanceEndpoints } from "@/services/attendance/endpoints"
 export type {
     AttendanceListId,
     StudentId,
@@ -27,4 +27,6 @@ export type {
     GroupAttendanceListsParams,
     UpdateAttendanceParams,
     UserAttendanceListsParams,
-} from '@/services/attendance/types'
+} from "@/services/attendance/types"
+
+export type * from "@/services/attendance/types/expanded"

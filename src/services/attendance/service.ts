@@ -1,5 +1,6 @@
-import type { RequestExecutor } from '@/core/requester'
-import { attendanceEndpoints } from '@/services/attendance/endpoints'
+import type * as T from "@/services/attendance/types/expanded"
+import type { RequestExecutor } from "@/core/requester"
+import { attendanceEndpoints } from "@/services/attendance/endpoints"
 import type {
     AttendanceEntry,
     AttendanceList,
@@ -13,7 +14,7 @@ import type {
     GetGroupAttendanceListsOptions,
     MeetingMode,
     UpdateAttendanceOptions,
-} from '@/services/attendance/types'
+} from "@/services/attendance/types"
 
 export class AttendanceService {
     public constructor(private readonly request: RequestExecutor) {}
@@ -81,9 +82,7 @@ export class AttendanceService {
         })
     }
 
-    public async createFromTimetable(
-        options: CreateFromTimetableOptions,
-    ): Promise<EmptyResponse> {
+    public async createFromTimetable(options: CreateFromTimetableOptions): Promise<EmptyResponse> {
         return await this.request.request(attendanceEndpoints.createFromTimetable, {
             params: {
                 course_unit_id: options.courseUnitId,
@@ -127,6 +126,154 @@ export class AttendanceService {
     ): Promise<AttendanceList[]> {
         return await this.request.request(attendanceEndpoints.userAttendanceLists, {
             params: { fields },
+        })
+    }
+    /** @beta */
+    public async getAttendanceList2(
+        options: T.AttendanceAttendanceList2Options,
+    ): Promise<T.AttendanceAttendanceList2Result> {
+        return await this.request.request(attendanceEndpoints.attendanceList2, {
+            params: {
+                list_id: options.listId,
+                fields: options.fields,
+            },
+            token: options.accessToken,
+        })
+    }
+
+    /** @beta */
+    public async getAttendanceLists2(
+        options: T.AttendanceAttendanceLists2Options,
+    ): Promise<T.AttendanceAttendanceLists2Result> {
+        return await this.request.request(attendanceEndpoints.attendanceLists2, {
+            params: {
+                list_ids: options.listIds,
+                fields: options.fields,
+            },
+            token: options.accessToken,
+        })
+    }
+
+    /** @beta */
+    public async getAttendanceSummaries(
+        options: T.AttendanceAttendanceSummariesOptions,
+    ): Promise<T.AttendanceAttendanceSummariesResult> {
+        return await this.request.request(attendanceEndpoints.attendanceSummaries, {
+            params: {
+                course_unit_id: options.courseUnitId,
+                student_ids: options.studentIds,
+                fields: options.fields,
+            },
+            token: options.accessToken,
+        })
+    }
+
+    /** @beta */
+    public async getCourseUnit(
+        options: T.AttendanceCourseUnitOptions,
+    ): Promise<T.AttendanceCourseUnitResult> {
+        return await this.request.request(attendanceEndpoints.courseUnit, {
+            params: {
+                course_unit_id: options.courseUnitId,
+                general_only: options.generalOnly,
+                fields: options.fields,
+            },
+            token: options.accessToken,
+        })
+    }
+
+    /** @beta */
+    public async createFromTimetable2(
+        options: T.AttendanceCreateFromTt2Options,
+    ): Promise<T.AttendanceCreateFromTt2Result> {
+        return await this.request.request(attendanceEndpoints.createFromTt2, {
+            params: {
+                course_unit_id: options.courseUnitId,
+                group_numbers: options.groupNumbers,
+                default_mode: options.defaultMode,
+                dry_run: options.dryRun,
+            },
+            token: options.accessToken,
+        })
+    }
+
+    /** @beta */
+    public async deleteAttendance(
+        options: T.AttendanceDeleteAttendanceOptions,
+    ): Promise<T.AttendanceDeleteAttendanceResult> {
+        return await this.request.request(attendanceEndpoints.deleteAttendance, {
+            params: {
+                list_id: options.listId,
+                student_id: options.studentId,
+            },
+            token: options.accessToken,
+        })
+    }
+
+    /** @beta */
+    public async getGroup2(options: T.AttendanceGroup2Options): Promise<T.AttendanceGroup2Result> {
+        return await this.request.request(attendanceEndpoints.group2, {
+            params: {
+                course_unit_id: options.courseUnitId,
+                group_number: options.groupNumber,
+                fields: options.fields,
+            },
+            token: options.accessToken,
+        })
+    }
+
+    /** @beta */
+    public async getStudentAttendances(
+        options: T.AttendanceStudentAttendancesOptions,
+    ): Promise<T.AttendanceStudentAttendancesResult> {
+        return await this.request.request(attendanceEndpoints.studentAttendances, {
+            params: {
+                course_unit_id: options.courseUnitId,
+                student_id: options.studentId,
+                fields: options.fields,
+            },
+            token: options.accessToken,
+        })
+    }
+
+    /** @beta */
+    public async updateAttendances(
+        options: T.AttendanceUpdateAttendancesOptions,
+    ): Promise<T.AttendanceUpdateAttendancesResult> {
+        return await this.request.request(attendanceEndpoints.updateAttendances, {
+            params: {
+                list_id: options.listId,
+                attendance_mode: options.attendanceMode,
+                target_group: options.targetGroup,
+            },
+            token: options.accessToken,
+        })
+    }
+
+    /** @beta */
+    public async updateStudentAttendances(
+        options: T.AttendanceUpdateStudentAttendancesOptions,
+    ): Promise<T.AttendanceUpdateStudentAttendancesResult> {
+        return await this.request.request(attendanceEndpoints.updateStudentAttendances, {
+            params: {
+                course_unit_id: options.courseUnitId,
+                attendance_mode: options.attendanceMode,
+                student_id: options.studentId,
+                target_lists: options.targetLists,
+            },
+            token: options.accessToken,
+        })
+    }
+
+    /** @beta */
+    public async getUser2(
+        options: T.AttendanceUser2Options = {},
+    ): Promise<T.AttendanceUser2Result> {
+        return await this.request.request(attendanceEndpoints.user2, {
+            params: {
+                fields: options.fields,
+            },
+            token: options.accessToken,
         })
     }
 }
