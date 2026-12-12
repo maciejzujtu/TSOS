@@ -162,6 +162,14 @@ JSON results use USOS's default JSON format. XML downloads and PDF/image/blob by
 
 ### Contract details and upstream gaps
 
+Contract corrections verified against UJ `7.3.1.1-0` on 2026-12-12:
+
+- `crstests.getCourseTest()`, `getFolderNodeDetails()`, `getGradeNodeDetails()`, `getNode2()`, and `getTaskNodeDetails()` require Consumer credentials, a user Token, HTTPS, and the `crstests` scope. Missing credentials and insecure URLs now fail before dispatch. [Official contracts](https://apps.usos.uj.edu.pl/developers/api/services/crstests/#course_test).
+- `attendance.getAttendance({ listId, includeNonMembers })` forwards the optional `include_non_members` flag. `true` includes existing records for students no longer on the list; `false` is sent explicitly; omission keeps the upstream default `false`. [Official contract](https://apps.usos.uj.edu.pl/developers/api/services/attendance/#attendance).
+- `examrep` and `examrep2` expose typed selected fields, nested report/grade references, and collection results. Numeric grades, boolean flags, LangDict values and documented nullable grade values retain their wire representation. Unselected fields remain optional. Existing method names, options and selector strings are preserved. [Legacy reference](https://apps.usos.uj.edu.pl/developers/api/services/examrep/), [current report reference](https://apps.usos.uj.edu.pl/developers/api/services/examrep2/).
+- Response details that remain unspecified retain `unknown`: both session status representations, `examrep.exam.sessions` and `issuer_grades` outer containers, and `examrep2.examrep.edit_access` representation. The reference links their contents or describes their purpose without defining those representations. No live-account behavior or mutations were used to infer missing shapes.
+
+
 - `plctests.updateResult({ oldValue: null })` sends the literal null marker for an absent previous result; omitting `oldValue` skips the concurrency check. Batch `oldValues` retains JSON nulls and must have the same keys as `newValues`.
 - `surveys.fillOut2()` JSON encodes each question's answer list and nullable comment. A null final comment is explicit. `mailclient.updateMessage({ fromInstAddressId: null })` clears the institutional sender selection.
 - Multipart methods accept Blob inputs and optional filenames. Signed uploads use the existing PLAINTEXT signer and enforce HTTPS; request signing and body handling stay in core.

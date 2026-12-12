@@ -14,7 +14,7 @@ Read the row relevant to the task, then load only the needed service and source 
 | Research an upstream contract | [Research policy](research-policy.md), [USOS sources](references/usos.md) | Official UJ reference and `apiref/method`; ignored `.agent-cache/docs/` |
 | Check dependencies, commands, or packaging | [Toolchain](references/toolchain.md), [contribution checks](../CONTRIBUTING.md#checks) | `package.json`, lockfile, TypeScript configs, CI workflows |
 | Start or hand off a task | [Task template](agent-task-template.md) | Existing `docs/tasks/<module>.md`; create notes only for actual work |
-| Understand prior expansion or known gaps | [Expansion record](tasks/endpoint-expansion.md), [contract gaps](api.md#contract-details-and-upstream-gaps) | Dated evidence; recheck the affected contract |
+| Understand prior expansion or known gaps | [Expansion record](tasks/endpoint-expansion.md), [contract corrections](tasks/contract-fixes.md), [contract gaps](api.md#contract-details-and-upstream-gaps) | Dated evidence; recheck the affected contract |
 
 ## Current scope and evidence
 
