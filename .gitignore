@@ -1,0 +1,16 @@
+node_modules
+dist
+.*
+main.ts
+!.env.example
+!.npmrc
+!.gitignore
+!.editorconfig
+!.prettierrc.json
+!.prettierignore
+!.github/
+!.github/workflows/
+!.github/workflows/*.yml
+
+# Disposable upstream documentation; never publish or commit raw evidence.
+/.agent-cache/docs/
