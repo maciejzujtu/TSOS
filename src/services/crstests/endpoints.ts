@@ -1,19 +1,118 @@
-import type { EndpointDefinition } from '@/core/endpoint'
-import type { SuccessResponse } from '@/types/common'
-import type { CreatedTestNode, CrstestsAllUserGradesParams, CrstestsAllUserPointsParams, CrstestsChangeFolderNodePermissionsParams, CrstestsChangeFolderNodePropertiesParams, CrstestsChangeGradeNodePermissionsParams, CrstestsChangeGradeNodePropertiesParams, CrstestsChangeRootNodePermissionsParams, CrstestsChangeRootNodePropertiesParams, CrstestsChangeTaskNodePermissionsParams, CrstestsChangeTaskNodePropertiesParams, CrstestsConnectTemplateToCourseEditionParams, CrstestsCourseTestParams, CrstestsCourseTestResult, CrstestsCreateFolderNodeParams, CrstestsCreateGradeNodeParams, CrstestsCreateRootNodeParams, CrstestsCreateTaskNodeParams, CrstestsDeleteSubtreeParams, CrstestsDuplicateSubtreeParams, CrstestsDuplicateTreeParams, CrstestsExamineeParams, CrstestsFolderNodeDetailsParams, CrstestsFolderNodeDetailsResult, CrstestsFolderNodeParams, CrstestsFolderNodeResult, CrstestsGradeNodeDetailsParams, CrstestsGradeNodeDetailsResult, CrstestsGradeNodeParams, CrstestsGradeNodeResult, CrstestsGroupsParams, CrstestsLecturer2Params, CrstestsLecturerParams, CrstestsLecturerResult, CrstestsMoveNodeParams, CrstestsNode2Params, CrstestsNode2Result, CrstestsNodeGradesParams, CrstestsNodeParams, CrstestsNodePointsParams, CrstestsNodeStatsParams, CrstestsNodeStatsResult, CrstestsParticipant2Params, CrstestsParticipantParams, CrstestsParticipantResult, CrstestsPublicTemplatesParams, CrstestsRootNodeParams, CrstestsRootNodeResult, CrstestsRootNodesParams, CrstestsStudentGradeParams, CrstestsStudentGradeResult, CrstestsStudentPointParams, CrstestsStudentPointResult, CrstestsSubscribeParams, CrstestsTaskNodeDetailsParams, CrstestsTaskNodeDetailsResult, CrstestsTaskNodeParams, CrstestsTaskNodeResult, CrstestsUnsubscribeParams, CrstestsUpdateGradesParams, CrstestsUpdatePointsParams, CrstestsUserGradeModifiedParams, CrstestsUserGradeParams, CrstestsUserGradesModifiedParams, CrstestsUserGradesParams, CrstestsUserPointModifiedParams, CrstestsUserPointParams, CrstestsUserPointsModifiedParams, CrstestsUserPointsParams } from '@/services/crstests/types'
+import type * as T from "@/services/crstests/types/expanded"
+import type { EndpointDefinition } from "@/core/endpoint"
+import type { SuccessResponse } from "@/types/common"
+import type {
+    CreatedTestNode,
+    CrstestsAllUserGradesParams,
+    CrstestsAllUserPointsParams,
+    CrstestsChangeFolderNodePermissionsParams,
+    CrstestsChangeFolderNodePropertiesParams,
+    CrstestsChangeGradeNodePermissionsParams,
+    CrstestsChangeGradeNodePropertiesParams,
+    CrstestsChangeRootNodePermissionsParams,
+    CrstestsChangeRootNodePropertiesParams,
+    CrstestsChangeTaskNodePermissionsParams,
+    CrstestsChangeTaskNodePropertiesParams,
+    CrstestsConnectTemplateToCourseEditionParams,
+    CrstestsCourseTestParams,
+    CrstestsCourseTestResult,
+    CrstestsCreateFolderNodeParams,
+    CrstestsCreateGradeNodeParams,
+    CrstestsCreateRootNodeParams,
+    CrstestsCreateTaskNodeParams,
+    CrstestsDeleteSubtreeParams,
+    CrstestsDuplicateSubtreeParams,
+    CrstestsDuplicateTreeParams,
+    CrstestsExamineeParams,
+    CrstestsFolderNodeDetailsParams,
+    CrstestsFolderNodeDetailsResult,
+    CrstestsFolderNodeParams,
+    CrstestsFolderNodeResult,
+    CrstestsGradeNodeDetailsParams,
+    CrstestsGradeNodeDetailsResult,
+    CrstestsGradeNodeParams,
+    CrstestsGradeNodeResult,
+    CrstestsGroupsParams,
+    CrstestsLecturer2Params,
+    CrstestsLecturerParams,
+    CrstestsLecturerResult,
+    CrstestsMoveNodeParams,
+    CrstestsNode2Params,
+    CrstestsNode2Result,
+    CrstestsNodeGradesParams,
+    CrstestsNodeParams,
+    CrstestsNodePointsParams,
+    CrstestsNodeStatsParams,
+    CrstestsNodeStatsResult,
+    CrstestsParticipant2Params,
+    CrstestsParticipantParams,
+    CrstestsParticipantResult,
+    CrstestsPublicTemplatesParams,
+    CrstestsRootNodeParams,
+    CrstestsRootNodeResult,
+    CrstestsRootNodesParams,
+    CrstestsStudentGradeParams,
+    CrstestsStudentGradeResult,
+    CrstestsStudentPointParams,
+    CrstestsStudentPointResult,
+    CrstestsSubscribeParams,
+    CrstestsTaskNodeDetailsParams,
+    CrstestsTaskNodeDetailsResult,
+    CrstestsTaskNodeParams,
+    CrstestsTaskNodeResult,
+    CrstestsUnsubscribeParams,
+    CrstestsUpdateGradesParams,
+    CrstestsUpdatePointsParams,
+    CrstestsUserGradeModifiedParams,
+    CrstestsUserGradeParams,
+    CrstestsUserGradesModifiedParams,
+    CrstestsUserGradesParams,
+    CrstestsUserPointModifiedParams,
+    CrstestsUserPointParams,
+    CrstestsUserPointsModifiedParams,
+    CrstestsUserPointsParams,
+} from "@/services/crstests/types"
 
 export interface CrstestsEndpoints {
+    testAlgorithm: EndpointDefinition<T.CrstestsTestAlgorithmParams, T.CrstestsTestAlgorithmResult>
     allUserGrades: EndpointDefinition<CrstestsAllUserGradesParams, Record<string, unknown>[]>
     allUserPoints: EndpointDefinition<CrstestsAllUserPointsParams, Record<string, unknown>[]>
-    changeFolderNodePermissions: EndpointDefinition<CrstestsChangeFolderNodePermissionsParams, SuccessResponse>
-    changeFolderNodeProperties: EndpointDefinition<CrstestsChangeFolderNodePropertiesParams, SuccessResponse>
-    changeGradeNodePermissions: EndpointDefinition<CrstestsChangeGradeNodePermissionsParams, SuccessResponse>
-    changeGradeNodeProperties: EndpointDefinition<CrstestsChangeGradeNodePropertiesParams, SuccessResponse>
-    changeRootNodePermissions: EndpointDefinition<CrstestsChangeRootNodePermissionsParams, SuccessResponse>
-    changeRootNodeProperties: EndpointDefinition<CrstestsChangeRootNodePropertiesParams, SuccessResponse>
-    changeTaskNodePermissions: EndpointDefinition<CrstestsChangeTaskNodePermissionsParams, SuccessResponse>
-    changeTaskNodeProperties: EndpointDefinition<CrstestsChangeTaskNodePropertiesParams, SuccessResponse>
-    connectTemplateToCourseEdition: EndpointDefinition<CrstestsConnectTemplateToCourseEditionParams, SuccessResponse>
+    changeFolderNodePermissions: EndpointDefinition<
+        CrstestsChangeFolderNodePermissionsParams,
+        SuccessResponse
+    >
+    changeFolderNodeProperties: EndpointDefinition<
+        CrstestsChangeFolderNodePropertiesParams,
+        SuccessResponse
+    >
+    changeGradeNodePermissions: EndpointDefinition<
+        CrstestsChangeGradeNodePermissionsParams,
+        SuccessResponse
+    >
+    changeGradeNodeProperties: EndpointDefinition<
+        CrstestsChangeGradeNodePropertiesParams,
+        SuccessResponse
+    >
+    changeRootNodePermissions: EndpointDefinition<
+        CrstestsChangeRootNodePermissionsParams,
+        SuccessResponse
+    >
+    changeRootNodeProperties: EndpointDefinition<
+        CrstestsChangeRootNodePropertiesParams,
+        SuccessResponse
+    >
+    changeTaskNodePermissions: EndpointDefinition<
+        CrstestsChangeTaskNodePermissionsParams,
+        SuccessResponse
+    >
+    changeTaskNodeProperties: EndpointDefinition<
+        CrstestsChangeTaskNodePropertiesParams,
+        SuccessResponse
+    >
+    connectTemplateToCourseEdition: EndpointDefinition<
+        CrstestsConnectTemplateToCourseEditionParams,
+        SuccessResponse
+    >
     courseTest: EndpointDefinition<CrstestsCourseTestParams, CrstestsCourseTestResult>
     createFolderNode: EndpointDefinition<CrstestsCreateFolderNodeParams, CreatedTestNode>
     createGradeNode: EndpointDefinition<CrstestsCreateGradeNodeParams, CreatedTestNode>
@@ -24,9 +123,15 @@ export interface CrstestsEndpoints {
     duplicateTree: EndpointDefinition<CrstestsDuplicateTreeParams, CreatedTestNode>
     examinee: EndpointDefinition<CrstestsExamineeParams, Record<string, unknown>[]>
     folderNode: EndpointDefinition<CrstestsFolderNodeParams, CrstestsFolderNodeResult>
-    folderNodeDetails: EndpointDefinition<CrstestsFolderNodeDetailsParams, CrstestsFolderNodeDetailsResult>
+    folderNodeDetails: EndpointDefinition<
+        CrstestsFolderNodeDetailsParams,
+        CrstestsFolderNodeDetailsResult
+    >
     gradeNode: EndpointDefinition<CrstestsGradeNodeParams, CrstestsGradeNodeResult>
-    gradeNodeDetails: EndpointDefinition<CrstestsGradeNodeDetailsParams, CrstestsGradeNodeDetailsResult>
+    gradeNodeDetails: EndpointDefinition<
+        CrstestsGradeNodeDetailsParams,
+        CrstestsGradeNodeDetailsResult
+    >
     groups: EndpointDefinition<CrstestsGroupsParams, Record<string, unknown>[]>
     lecturer: EndpointDefinition<CrstestsLecturerParams, CrstestsLecturerResult>
     lecturer2: EndpointDefinition<CrstestsLecturer2Params, Record<string, unknown>[]>
@@ -45,7 +150,10 @@ export interface CrstestsEndpoints {
     studentPoint: EndpointDefinition<CrstestsStudentPointParams, CrstestsStudentPointResult>
     subscribe: EndpointDefinition<CrstestsSubscribeParams, SuccessResponse>
     taskNode: EndpointDefinition<CrstestsTaskNodeParams, CrstestsTaskNodeResult>
-    taskNodeDetails: EndpointDefinition<CrstestsTaskNodeDetailsParams, CrstestsTaskNodeDetailsResult>
+    taskNodeDetails: EndpointDefinition<
+        CrstestsTaskNodeDetailsParams,
+        CrstestsTaskNodeDetailsResult
+    >
     unsubscribe: EndpointDefinition<CrstestsUnsubscribeParams, SuccessResponse>
     updateGrades: EndpointDefinition<CrstestsUpdateGradesParams, SuccessResponse>
     updatePoints: EndpointDefinition<CrstestsUpdatePointsParams, SuccessResponse>
@@ -93,7 +201,7 @@ export const crstestsEndpoints: CrstestsEndpoints = {
             consumer: "required",
             token: "required",
             sslRequired: false,
-            scopes: ["staff_perspective","crstests"],
+            scopes: ["staff_perspective", "crstests"],
         },
     },
     /** Change properties of a FolderNode. @beta  */
@@ -105,7 +213,7 @@ export const crstestsEndpoints: CrstestsEndpoints = {
             consumer: "required",
             token: "required",
             sslRequired: false,
-            scopes: ["staff_perspective","crstests"],
+            scopes: ["staff_perspective", "crstests"],
         },
     },
     /** Change GradeNode permissions. @beta  */
@@ -117,7 +225,7 @@ export const crstestsEndpoints: CrstestsEndpoints = {
             consumer: "required",
             token: "required",
             sslRequired: false,
-            scopes: ["staff_perspective","crstests"],
+            scopes: ["staff_perspective", "crstests"],
         },
     },
     /** Change properties of a GradeNode. @beta  */
@@ -129,7 +237,7 @@ export const crstestsEndpoints: CrstestsEndpoints = {
             consumer: "required",
             token: "required",
             sslRequired: false,
-            scopes: ["staff_perspective","crstests"],
+            scopes: ["staff_perspective", "crstests"],
         },
     },
     /** Change RootNode permissions. @beta  */
@@ -141,7 +249,7 @@ export const crstestsEndpoints: CrstestsEndpoints = {
             consumer: "required",
             token: "required",
             sslRequired: false,
-            scopes: ["staff_perspective","crstests"],
+            scopes: ["staff_perspective", "crstests"],
         },
     },
     /** Change properties of a RootNode. @beta  */
@@ -153,7 +261,7 @@ export const crstestsEndpoints: CrstestsEndpoints = {
             consumer: "required",
             token: "required",
             sslRequired: false,
-            scopes: ["staff_perspective","crstests"],
+            scopes: ["staff_perspective", "crstests"],
         },
     },
     /** Change TaskNode permissions. @beta  */
@@ -165,7 +273,7 @@ export const crstestsEndpoints: CrstestsEndpoints = {
             consumer: "required",
             token: "required",
             sslRequired: false,
-            scopes: ["staff_perspective","crstests"],
+            scopes: ["staff_perspective", "crstests"],
         },
     },
     /** Change properties of a TaskNode. @beta  */
@@ -177,7 +285,7 @@ export const crstestsEndpoints: CrstestsEndpoints = {
             consumer: "required",
             token: "required",
             sslRequired: false,
-            scopes: ["staff_perspective","crstests"],
+            scopes: ["staff_perspective", "crstests"],
         },
     },
     /** Connect a template to a course edition. @beta  */
@@ -296,7 +404,7 @@ export const crstestsEndpoints: CrstestsEndpoints = {
             consumer: "required",
             token: "required",
             sslRequired: true,
-            scopes: ["staff_perspective","crstests"],
+            scopes: ["staff_perspective", "crstests"],
         },
     },
     /** Get a FolderNode. @beta  */
@@ -331,7 +439,7 @@ export const crstestsEndpoints: CrstestsEndpoints = {
             consumer: "required",
             token: "required",
             sslRequired: false,
-            scopes: ["crstests","grades"],
+            scopes: ["crstests", "grades"],
         },
     },
     /** Details of a grade node   */
@@ -365,7 +473,7 @@ export const crstestsEndpoints: CrstestsEndpoints = {
             consumer: "required",
             token: "required",
             sslRequired: false,
-            scopes: ["staff_perspective","crstests"],
+            scopes: ["staff_perspective", "crstests"],
         },
     },
     /** Get student's tests   */
@@ -587,7 +695,7 @@ export const crstestsEndpoints: CrstestsEndpoints = {
             consumer: "required",
             token: "required",
             sslRequired: false,
-            scopes: ["staff_perspective","crstests"],
+            scopes: ["staff_perspective", "crstests"],
         },
     },
     /** Give points to students. @beta  */
@@ -599,7 +707,7 @@ export const crstestsEndpoints: CrstestsEndpoints = {
             consumer: "required",
             token: "required",
             sslRequired: false,
-            scopes: ["staff_perspective","crstests"],
+            scopes: ["staff_perspective", "crstests"],
         },
     },
     /** Get student's grade for a single node. @beta  */
@@ -634,7 +742,7 @@ export const crstestsEndpoints: CrstestsEndpoints = {
             consumer: "required",
             token: "required",
             sslRequired: false,
-            scopes: ["crstests","grades"],
+            scopes: ["crstests", "grades"],
         },
     },
     /** Notify USOS API that crstests grades were modified. @beta  */
@@ -694,6 +802,17 @@ export const crstestsEndpoints: CrstestsEndpoints = {
             token: "ignored",
             administrativeOnly: true,
             sslRequired: false,
+        },
+    },
+    testAlgorithm: {
+        path: "services/crstests/test_algorithm",
+        method: "POST",
+        response: "json",
+        auth: {
+            consumer: "required",
+            token: "required",
+            sslRequired: true,
+            scopes: ["crstests"],
         },
     },
 }

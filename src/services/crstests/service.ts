@@ -1,13 +1,86 @@
-import type { RequestExecutor } from '@/core/requester'
-import type { SuccessResponse } from '@/types/common'
-import { crstestsEndpoints } from '@/services/crstests/endpoints'
-import type { CreatedTestNode, CrstestsAllUserGradesOptions, CrstestsAllUserPointsOptions, CrstestsChangeFolderNodePermissionsOptions, CrstestsChangeFolderNodePropertiesOptions, CrstestsChangeGradeNodePermissionsOptions, CrstestsChangeGradeNodePropertiesOptions, CrstestsChangeRootNodePermissionsOptions, CrstestsChangeRootNodePropertiesOptions, CrstestsChangeTaskNodePermissionsOptions, CrstestsChangeTaskNodePropertiesOptions, CrstestsConnectTemplateToCourseEditionOptions, CrstestsCourseTestOptions, CrstestsCourseTestResult, CrstestsCreateFolderNodeOptions, CrstestsCreateGradeNodeOptions, CrstestsCreateRootNodeOptions, CrstestsCreateTaskNodeOptions, CrstestsDeleteSubtreeOptions, CrstestsDuplicateSubtreeOptions, CrstestsDuplicateTreeOptions, CrstestsExamineeOptions, CrstestsFolderNodeDetailsOptions, CrstestsFolderNodeDetailsResult, CrstestsFolderNodeOptions, CrstestsFolderNodeResult, CrstestsGradeNodeDetailsOptions, CrstestsGradeNodeDetailsResult, CrstestsGradeNodeOptions, CrstestsGradeNodeResult, CrstestsGroupsOptions, CrstestsLecturer2Options, CrstestsLecturerOptions, CrstestsLecturerResult, CrstestsMoveNodeOptions, CrstestsNode2Options, CrstestsNode2Result, CrstestsNodeGradesOptions, CrstestsNodeOptions, CrstestsNodePointsOptions, CrstestsNodeStatsOptions, CrstestsNodeStatsResult, CrstestsParticipant2Options, CrstestsParticipantOptions, CrstestsParticipantResult, CrstestsPublicTemplatesOptions, CrstestsRootNodeOptions, CrstestsRootNodeResult, CrstestsRootNodesOptions, CrstestsStudentGradeOptions, CrstestsStudentGradeResult, CrstestsStudentPointOptions, CrstestsStudentPointResult, CrstestsSubscribeOptions, CrstestsTaskNodeDetailsOptions, CrstestsTaskNodeDetailsResult, CrstestsTaskNodeOptions, CrstestsTaskNodeResult, CrstestsUnsubscribeOptions, CrstestsUpdateGradesOptions, CrstestsUpdatePointsOptions, CrstestsUserGradeModifiedOptions, CrstestsUserGradeOptions, CrstestsUserGradesModifiedOptions, CrstestsUserGradesOptions, CrstestsUserPointModifiedOptions, CrstestsUserPointOptions, CrstestsUserPointsModifiedOptions, CrstestsUserPointsOptions } from '@/services/crstests/types'
+import type * as T from "@/services/crstests/types/expanded"
+import type { RequestExecutor } from "@/core/requester"
+import type { SuccessResponse } from "@/types/common"
+import { crstestsEndpoints } from "@/services/crstests/endpoints"
+import type {
+    CreatedTestNode,
+    CrstestsAllUserGradesOptions,
+    CrstestsAllUserPointsOptions,
+    CrstestsChangeFolderNodePermissionsOptions,
+    CrstestsChangeFolderNodePropertiesOptions,
+    CrstestsChangeGradeNodePermissionsOptions,
+    CrstestsChangeGradeNodePropertiesOptions,
+    CrstestsChangeRootNodePermissionsOptions,
+    CrstestsChangeRootNodePropertiesOptions,
+    CrstestsChangeTaskNodePermissionsOptions,
+    CrstestsChangeTaskNodePropertiesOptions,
+    CrstestsConnectTemplateToCourseEditionOptions,
+    CrstestsCourseTestOptions,
+    CrstestsCourseTestResult,
+    CrstestsCreateFolderNodeOptions,
+    CrstestsCreateGradeNodeOptions,
+    CrstestsCreateRootNodeOptions,
+    CrstestsCreateTaskNodeOptions,
+    CrstestsDeleteSubtreeOptions,
+    CrstestsDuplicateSubtreeOptions,
+    CrstestsDuplicateTreeOptions,
+    CrstestsExamineeOptions,
+    CrstestsFolderNodeDetailsOptions,
+    CrstestsFolderNodeDetailsResult,
+    CrstestsFolderNodeOptions,
+    CrstestsFolderNodeResult,
+    CrstestsGradeNodeDetailsOptions,
+    CrstestsGradeNodeDetailsResult,
+    CrstestsGradeNodeOptions,
+    CrstestsGradeNodeResult,
+    CrstestsGroupsOptions,
+    CrstestsLecturer2Options,
+    CrstestsLecturerOptions,
+    CrstestsLecturerResult,
+    CrstestsMoveNodeOptions,
+    CrstestsNode2Options,
+    CrstestsNode2Result,
+    CrstestsNodeGradesOptions,
+    CrstestsNodeOptions,
+    CrstestsNodePointsOptions,
+    CrstestsNodeStatsOptions,
+    CrstestsNodeStatsResult,
+    CrstestsParticipant2Options,
+    CrstestsParticipantOptions,
+    CrstestsParticipantResult,
+    CrstestsPublicTemplatesOptions,
+    CrstestsRootNodeOptions,
+    CrstestsRootNodeResult,
+    CrstestsRootNodesOptions,
+    CrstestsStudentGradeOptions,
+    CrstestsStudentGradeResult,
+    CrstestsStudentPointOptions,
+    CrstestsStudentPointResult,
+    CrstestsSubscribeOptions,
+    CrstestsTaskNodeDetailsOptions,
+    CrstestsTaskNodeDetailsResult,
+    CrstestsTaskNodeOptions,
+    CrstestsTaskNodeResult,
+    CrstestsUnsubscribeOptions,
+    CrstestsUpdateGradesOptions,
+    CrstestsUpdatePointsOptions,
+    CrstestsUserGradeModifiedOptions,
+    CrstestsUserGradeOptions,
+    CrstestsUserGradesModifiedOptions,
+    CrstestsUserGradesOptions,
+    CrstestsUserPointModifiedOptions,
+    CrstestsUserPointOptions,
+    CrstestsUserPointsModifiedOptions,
+    CrstestsUserPointsOptions,
+} from "@/services/crstests/types"
 
 export class CrstestsService {
     public constructor(private readonly request: RequestExecutor) {}
 
     /** Get grades of a student. @beta */
-    public async getAllUserGrades(options: CrstestsAllUserGradesOptions): Promise<Record<string, unknown>[]> {
+    public async getAllUserGrades(
+        options: CrstestsAllUserGradesOptions,
+    ): Promise<Record<string, unknown>[]> {
         return await this.request.request(crstestsEndpoints.allUserGrades, {
             params: {
                 node_ids: options.nodeIds,
@@ -17,7 +90,9 @@ export class CrstestsService {
     }
 
     /** Get points of a student. @beta */
-    public async getAllUserPoints(options: CrstestsAllUserPointsOptions): Promise<Record<string, unknown>[]> {
+    public async getAllUserPoints(
+        options: CrstestsAllUserPointsOptions,
+    ): Promise<Record<string, unknown>[]> {
         return await this.request.request(crstestsEndpoints.allUserPoints, {
             params: {
                 node_ids: options.nodeIds,
@@ -27,7 +102,9 @@ export class CrstestsService {
     }
 
     /** Change FolderNode permissions. @beta */
-    public async changeFolderNodePermissions(options: CrstestsChangeFolderNodePermissionsOptions): Promise<SuccessResponse> {
+    public async changeFolderNodePermissions(
+        options: CrstestsChangeFolderNodePermissionsOptions,
+    ): Promise<SuccessResponse> {
         return await this.request.request(crstestsEndpoints.changeFolderNodePermissions, {
             params: {
                 node_id: options.nodeId,
@@ -39,7 +116,9 @@ export class CrstestsService {
     }
 
     /** Change properties of a FolderNode. @beta */
-    public async changeFolderNodeProperties(options: CrstestsChangeFolderNodePropertiesOptions): Promise<SuccessResponse> {
+    public async changeFolderNodeProperties(
+        options: CrstestsChangeFolderNodePropertiesOptions,
+    ): Promise<SuccessResponse> {
         return await this.request.request(crstestsEndpoints.changeFolderNodeProperties, {
             params: {
                 node_id: options.nodeId,
@@ -55,7 +134,9 @@ export class CrstestsService {
     }
 
     /** Change GradeNode permissions. @beta */
-    public async changeGradeNodePermissions(options: CrstestsChangeGradeNodePermissionsOptions): Promise<SuccessResponse> {
+    public async changeGradeNodePermissions(
+        options: CrstestsChangeGradeNodePermissionsOptions,
+    ): Promise<SuccessResponse> {
         return await this.request.request(crstestsEndpoints.changeGradeNodePermissions, {
             params: {
                 node_id: options.nodeId,
@@ -67,7 +148,9 @@ export class CrstestsService {
     }
 
     /** Change properties of a GradeNode. @beta */
-    public async changeGradeNodeProperties(options: CrstestsChangeGradeNodePropertiesOptions): Promise<SuccessResponse> {
+    public async changeGradeNodeProperties(
+        options: CrstestsChangeGradeNodePropertiesOptions,
+    ): Promise<SuccessResponse> {
         return await this.request.request(crstestsEndpoints.changeGradeNodeProperties, {
             params: {
                 node_id: options.nodeId,
@@ -86,7 +169,9 @@ export class CrstestsService {
     }
 
     /** Change RootNode permissions. @beta */
-    public async changeRootNodePermissions(options: CrstestsChangeRootNodePermissionsOptions): Promise<SuccessResponse> {
+    public async changeRootNodePermissions(
+        options: CrstestsChangeRootNodePermissionsOptions,
+    ): Promise<SuccessResponse> {
         return await this.request.request(crstestsEndpoints.changeRootNodePermissions, {
             params: {
                 node_id: options.nodeId,
@@ -98,7 +183,9 @@ export class CrstestsService {
     }
 
     /** Change properties of a RootNode. @beta */
-    public async changeRootNodeProperties(options: CrstestsChangeRootNodePropertiesOptions): Promise<SuccessResponse> {
+    public async changeRootNodeProperties(
+        options: CrstestsChangeRootNodePropertiesOptions,
+    ): Promise<SuccessResponse> {
         return await this.request.request(crstestsEndpoints.changeRootNodeProperties, {
             params: {
                 node_id: options.nodeId,
@@ -116,7 +203,9 @@ export class CrstestsService {
     }
 
     /** Change TaskNode permissions. @beta */
-    public async changeTaskNodePermissions(options: CrstestsChangeTaskNodePermissionsOptions): Promise<SuccessResponse> {
+    public async changeTaskNodePermissions(
+        options: CrstestsChangeTaskNodePermissionsOptions,
+    ): Promise<SuccessResponse> {
         return await this.request.request(crstestsEndpoints.changeTaskNodePermissions, {
             params: {
                 node_id: options.nodeId,
@@ -128,7 +217,9 @@ export class CrstestsService {
     }
 
     /** Change properties of a TaskNode. @beta */
-    public async changeTaskNodeProperties(options: CrstestsChangeTaskNodePropertiesOptions): Promise<SuccessResponse> {
+    public async changeTaskNodeProperties(
+        options: CrstestsChangeTaskNodePropertiesOptions,
+    ): Promise<SuccessResponse> {
         return await this.request.request(crstestsEndpoints.changeTaskNodeProperties, {
             params: {
                 node_id: options.nodeId,
@@ -150,7 +241,9 @@ export class CrstestsService {
     }
 
     /** Connect a template to a course edition. @beta */
-    public async connectTemplateToCourseEdition(options: CrstestsConnectTemplateToCourseEditionOptions): Promise<SuccessResponse> {
+    public async connectTemplateToCourseEdition(
+        options: CrstestsConnectTemplateToCourseEditionOptions,
+    ): Promise<SuccessResponse> {
         return await this.request.request(crstestsEndpoints.connectTemplateToCourseEdition, {
             params: {
                 root_id: options.rootId,
@@ -162,7 +255,9 @@ export class CrstestsService {
     }
 
     /** Get informations about course test */
-    public async getCourseTest(options: CrstestsCourseTestOptions): Promise<CrstestsCourseTestResult> {
+    public async getCourseTest(
+        options: CrstestsCourseTestOptions,
+    ): Promise<CrstestsCourseTestResult> {
         return await this.request.request(crstestsEndpoints.courseTest, {
             params: {
                 id: options.id,
@@ -173,7 +268,9 @@ export class CrstestsService {
     }
 
     /** Create a FolderNode @beta */
-    public async createFolderNode(options: CrstestsCreateFolderNodeOptions): Promise<CreatedTestNode> {
+    public async createFolderNode(
+        options: CrstestsCreateFolderNodeOptions,
+    ): Promise<CreatedTestNode> {
         return await this.request.request(crstestsEndpoints.createFolderNode, {
             params: {
                 parent_id: options.parentId,
@@ -186,7 +283,9 @@ export class CrstestsService {
     }
 
     /** Creates a GradeNode @beta */
-    public async createGradeNode(options: CrstestsCreateGradeNodeOptions): Promise<CreatedTestNode> {
+    public async createGradeNode(
+        options: CrstestsCreateGradeNodeOptions,
+    ): Promise<CreatedTestNode> {
         return await this.request.request(crstestsEndpoints.createGradeNode, {
             params: {
                 parent_id: options.parentId,
@@ -200,7 +299,9 @@ export class CrstestsService {
     }
 
     /** Create a RootNode @beta */
-    public async createRootNode(options: CrstestsCreateRootNodeOptions = {}): Promise<CreatedTestNode> {
+    public async createRootNode(
+        options: CrstestsCreateRootNodeOptions = {},
+    ): Promise<CreatedTestNode> {
         return await this.request.request(crstestsEndpoints.createRootNode, {
             params: {
                 name_pl: options.namePl,
@@ -239,7 +340,9 @@ export class CrstestsService {
     }
 
     /** Duplicate a subtree. @beta */
-    public async duplicateSubtree(options: CrstestsDuplicateSubtreeOptions): Promise<CreatedTestNode> {
+    public async duplicateSubtree(
+        options: CrstestsDuplicateSubtreeOptions,
+    ): Promise<CreatedTestNode> {
         return await this.request.request(crstestsEndpoints.duplicateSubtree, {
             params: {
                 node_id: options.nodeId,
@@ -274,7 +377,9 @@ export class CrstestsService {
     }
 
     /** Get a FolderNode. @beta */
-    public async getFolderNode(options: CrstestsFolderNodeOptions): Promise<CrstestsFolderNodeResult> {
+    public async getFolderNode(
+        options: CrstestsFolderNodeOptions,
+    ): Promise<CrstestsFolderNodeResult> {
         return await this.request.request(crstestsEndpoints.folderNode, {
             params: {
                 node_id: options.nodeId,
@@ -285,7 +390,9 @@ export class CrstestsService {
     }
 
     /** Get folder node details */
-    public async getFolderNodeDetails(options: CrstestsFolderNodeDetailsOptions): Promise<CrstestsFolderNodeDetailsResult> {
+    public async getFolderNodeDetails(
+        options: CrstestsFolderNodeDetailsOptions,
+    ): Promise<CrstestsFolderNodeDetailsResult> {
         return await this.request.request(crstestsEndpoints.folderNodeDetails, {
             params: {
                 id: options.id,
@@ -307,7 +414,9 @@ export class CrstestsService {
     }
 
     /** Details of a grade node */
-    public async getGradeNodeDetails(options: CrstestsGradeNodeDetailsOptions): Promise<CrstestsGradeNodeDetailsResult> {
+    public async getGradeNodeDetails(
+        options: CrstestsGradeNodeDetailsOptions,
+    ): Promise<CrstestsGradeNodeDetailsResult> {
         return await this.request.request(crstestsEndpoints.gradeNodeDetails, {
             params: {
                 id: options.id,
@@ -328,16 +437,19 @@ export class CrstestsService {
     }
 
     /** Get lecturer's tests. @beta */
-    public async getLecturer(options: CrstestsLecturerOptions = {}): Promise<CrstestsLecturerResult> {
+    public async getLecturer(
+        options: CrstestsLecturerOptions = {},
+    ): Promise<CrstestsLecturerResult> {
         return await this.request.request(crstestsEndpoints.lecturer, {
-            params: {
-            },
+            params: {},
             token: options.accessToken,
         })
     }
 
     /** Get student's tests */
-    public async getLecturer2(options: CrstestsLecturer2Options = {}): Promise<Record<string, unknown>[]> {
+    public async getLecturer2(
+        options: CrstestsLecturer2Options = {},
+    ): Promise<Record<string, unknown>[]> {
         return await this.request.request(crstestsEndpoints.lecturer2, {
             params: {
                 fields: options.fields,
@@ -372,7 +484,9 @@ export class CrstestsService {
     }
 
     /** Get grades given in some node. @beta */
-    public async getNodeGrades(options: CrstestsNodeGradesOptions): Promise<Record<string, unknown>[]> {
+    public async getNodeGrades(
+        options: CrstestsNodeGradesOptions,
+    ): Promise<Record<string, unknown>[]> {
         return await this.request.request(crstestsEndpoints.nodeGrades, {
             params: {
                 node_id: options.nodeId,
@@ -382,7 +496,9 @@ export class CrstestsService {
     }
 
     /** Get points given in some node. @beta */
-    public async getNodePoints(options: CrstestsNodePointsOptions): Promise<Record<string, unknown>[]> {
+    public async getNodePoints(
+        options: CrstestsNodePointsOptions,
+    ): Promise<Record<string, unknown>[]> {
         return await this.request.request(crstestsEndpoints.nodePoints, {
             params: {
                 node_id: options.nodeId,
@@ -413,16 +529,19 @@ export class CrstestsService {
     }
 
     /** Get student's tests. @beta */
-    public async getParticipant(options: CrstestsParticipantOptions = {}): Promise<CrstestsParticipantResult> {
+    public async getParticipant(
+        options: CrstestsParticipantOptions = {},
+    ): Promise<CrstestsParticipantResult> {
         return await this.request.request(crstestsEndpoints.participant, {
-            params: {
-            },
+            params: {},
             token: options.accessToken,
         })
     }
 
     /** Get student's tests */
-    public async getParticipant2(options: CrstestsParticipant2Options = {}): Promise<Record<string, unknown>[]> {
+    public async getParticipant2(
+        options: CrstestsParticipant2Options = {},
+    ): Promise<Record<string, unknown>[]> {
         return await this.request.request(crstestsEndpoints.participant2, {
             params: {
                 fields: options.fields,
@@ -433,10 +552,11 @@ export class CrstestsService {
     }
 
     /** Get public templates templates. @beta */
-    public async getPublicTemplates(options: CrstestsPublicTemplatesOptions = {}): Promise<Record<string, unknown>[]> {
+    public async getPublicTemplates(
+        options: CrstestsPublicTemplatesOptions = {},
+    ): Promise<Record<string, unknown>[]> {
         return await this.request.request(crstestsEndpoints.publicTemplates, {
-            params: {
-            },
+            params: {},
             token: options.accessToken,
         })
     }
@@ -464,7 +584,9 @@ export class CrstestsService {
     }
 
     /** Get student's grade for a single node. */
-    public async getStudentGrade(options: CrstestsStudentGradeOptions): Promise<CrstestsStudentGradeResult> {
+    public async getStudentGrade(
+        options: CrstestsStudentGradeOptions,
+    ): Promise<CrstestsStudentGradeResult> {
         return await this.request.request(crstestsEndpoints.studentGrade, {
             params: {
                 node_id: options.nodeId,
@@ -475,7 +597,9 @@ export class CrstestsService {
     }
 
     /** Get points which token issuer got in node specified by node_id parameter */
-    public async getStudentPoint(options: CrstestsStudentPointOptions): Promise<CrstestsStudentPointResult> {
+    public async getStudentPoint(
+        options: CrstestsStudentPointOptions,
+    ): Promise<CrstestsStudentPointResult> {
         return await this.request.request(crstestsEndpoints.studentPoint, {
             params: {
                 node_id: options.nodeId,
@@ -507,7 +631,9 @@ export class CrstestsService {
     }
 
     /** Details of a task node */
-    public async getTaskNodeDetails(options: CrstestsTaskNodeDetailsOptions): Promise<CrstestsTaskNodeDetailsResult> {
+    public async getTaskNodeDetails(
+        options: CrstestsTaskNodeDetailsOptions,
+    ): Promise<CrstestsTaskNodeDetailsResult> {
         return await this.request.request(crstestsEndpoints.taskNodeDetails, {
             params: {
                 id: options.id,
@@ -560,7 +686,9 @@ export class CrstestsService {
     }
 
     /** Notify about user's course test grade modification. @beta */
-    public async userGradeModified(options: CrstestsUserGradeModifiedOptions): Promise<Record<string, never>> {
+    public async userGradeModified(
+        options: CrstestsUserGradeModifiedOptions,
+    ): Promise<Record<string, never>> {
         return await this.request.request(crstestsEndpoints.userGradeModified, {
             params: {
                 operation: options.operation,
@@ -572,7 +700,9 @@ export class CrstestsService {
     }
 
     /** Get student's grades for some nodes. @beta */
-    public async getUserGrades(options: CrstestsUserGradesOptions): Promise<Record<string, unknown>[]> {
+    public async getUserGrades(
+        options: CrstestsUserGradesOptions,
+    ): Promise<Record<string, unknown>[]> {
         return await this.request.request(crstestsEndpoints.userGrades, {
             params: {
                 node_ids: options.nodeIds,
@@ -582,10 +712,15 @@ export class CrstestsService {
     }
 
     /** Notify USOS API that crstests grades were modified. @beta */
-    public async userGradesModified(options: CrstestsUserGradesModifiedOptions): Promise<Record<string, never>> {
+    public async userGradesModified(
+        options: CrstestsUserGradesModifiedOptions,
+    ): Promise<Record<string, never>> {
         return await this.request.request(crstestsEndpoints.userGradesModified, {
             params: {
-                user_grade_modified_params: options.userGradeModifiedParams === undefined ? undefined : JSON.stringify(options.userGradeModifiedParams),
+                user_grade_modified_params:
+                    options.userGradeModifiedParams === undefined
+                        ? undefined
+                        : JSON.stringify(options.userGradeModifiedParams),
             },
             token: options.accessToken,
         })
@@ -602,7 +737,9 @@ export class CrstestsService {
     }
 
     /** Notify about user's course test points modification. @beta */
-    public async userPointModified(options: CrstestsUserPointModifiedOptions): Promise<Record<string, never>> {
+    public async userPointModified(
+        options: CrstestsUserPointModifiedOptions,
+    ): Promise<Record<string, never>> {
         return await this.request.request(crstestsEndpoints.userPointModified, {
             params: {
                 operation: options.operation,
@@ -614,7 +751,9 @@ export class CrstestsService {
     }
 
     /** Get points of a student. @beta */
-    public async getUserPoints(options: CrstestsUserPointsOptions): Promise<Record<string, unknown>[]> {
+    public async getUserPoints(
+        options: CrstestsUserPointsOptions,
+    ): Promise<Record<string, unknown>[]> {
         return await this.request.request(crstestsEndpoints.userPoints, {
             params: {
                 node_ids: options.nodeIds,
@@ -624,13 +763,31 @@ export class CrstestsService {
     }
 
     /** Notify USOS API that crstests points were modified. @beta */
-    public async userPointsModified(options: CrstestsUserPointsModifiedOptions): Promise<Record<string, never>> {
+    public async userPointsModified(
+        options: CrstestsUserPointsModifiedOptions,
+    ): Promise<Record<string, never>> {
         return await this.request.request(crstestsEndpoints.userPointsModified, {
             params: {
-                user_point_modified_params: options.userPointModifiedParams === undefined ? undefined : JSON.stringify(options.userPointModifiedParams),
+                user_point_modified_params:
+                    options.userPointModifiedParams === undefined
+                        ? undefined
+                        : JSON.stringify(options.userPointModifiedParams),
             },
             token: options.accessToken,
         })
     }
 
+    public async testAlgorithm(
+        options: T.CrstestsTestAlgorithmOptions,
+    ): Promise<T.CrstestsTestAlgorithmResult> {
+        return await this.request.request(crstestsEndpoints.testAlgorithm, {
+            params: {
+                node_id: options.nodeId,
+                algorithm: options.algorithm,
+                variables: options.variables,
+                parameters: options.parameters,
+            },
+            token: options.accessToken,
+        })
+    }
 }

@@ -1,11 +1,13 @@
-import type { AccessTokenCredentials } from '@/core/auth'
-import type { Language } from '@/types/common'
+import type { AccessTokenCredentials } from "@/core/auth"
+import type { Language } from "@/types/common"
 
 /** The USOS API may return additional installation-specific fields. */
-export interface CreatedTestNode { id: string | number }
+export interface CreatedTestNode {
+    id: string | number
+}
 
 export interface CrstestsAllUserGradesParams {
-    "node_ids": readonly (string | number)[]
+    node_ids: readonly (string | number)[]
 }
 
 export interface CrstestsAllUserGradesOptions {
@@ -15,7 +17,7 @@ export interface CrstestsAllUserGradesOptions {
 }
 
 export interface CrstestsAllUserPointsParams {
-    "node_ids": readonly (string | number)[]
+    node_ids: readonly (string | number)[]
 }
 
 export interface CrstestsAllUserPointsOptions {
@@ -25,9 +27,9 @@ export interface CrstestsAllUserPointsOptions {
 }
 
 export interface CrstestsChangeFolderNodePermissionsParams {
-    "node_id": string | number
-    "set": Readonly<Record<string, unknown>>
-    "remove_from_subtree"?: Readonly<Record<string, unknown>>
+    node_id: string | number
+    set: Readonly<Record<string, unknown>>
+    remove_from_subtree?: Readonly<Record<string, unknown>>
 }
 
 export interface CrstestsChangeFolderNodePermissionsOptions {
@@ -39,13 +41,13 @@ export interface CrstestsChangeFolderNodePermissionsOptions {
 }
 
 export interface CrstestsChangeFolderNodePropertiesParams {
-    "node_id": string | number
-    "name_pl"?: string
-    "name_en"?: string
-    "results_visible_to_students"?: boolean
-    "rules_visible_to_students"?: boolean
-    "description_pl"?: string
-    "description_en"?: string
+    node_id: string | number
+    name_pl?: string
+    name_en?: string
+    results_visible_to_students?: boolean
+    rules_visible_to_students?: boolean
+    description_pl?: string
+    description_en?: string
 }
 
 export interface CrstestsChangeFolderNodePropertiesOptions {
@@ -61,9 +63,9 @@ export interface CrstestsChangeFolderNodePropertiesOptions {
 }
 
 export interface CrstestsChangeGradeNodePermissionsParams {
-    "node_id": string | number
-    "set": Readonly<Record<string, unknown>>
-    "remove_from_subtree"?: Readonly<Record<string, unknown>>
+    node_id: string | number
+    set: Readonly<Record<string, unknown>>
+    remove_from_subtree?: Readonly<Record<string, unknown>>
 }
 
 export interface CrstestsChangeGradeNodePermissionsOptions {
@@ -75,16 +77,16 @@ export interface CrstestsChangeGradeNodePermissionsOptions {
 }
 
 export interface CrstestsChangeGradeNodePropertiesParams {
-    "node_id": string | number
-    "name_pl"?: string
-    "name_en"?: string
-    "results_visible_to_students"?: boolean
-    "rules_visible_to_students"?: boolean
-    "algorithm"?: string
-    "variables"?: Readonly<Record<string, unknown>>
-    "algorithm_description_pl"?: string
-    "algorithm_description_en"?: string
-    "dependencies"?: Readonly<Record<string, unknown>>
+    node_id: string | number
+    name_pl?: string
+    name_en?: string
+    results_visible_to_students?: boolean
+    rules_visible_to_students?: boolean
+    algorithm?: string
+    variables?: Readonly<Record<string, unknown>>
+    algorithm_description_pl?: string
+    algorithm_description_en?: string
+    dependencies?: Readonly<Record<string, unknown>>
 }
 
 export interface CrstestsChangeGradeNodePropertiesOptions {
@@ -103,9 +105,9 @@ export interface CrstestsChangeGradeNodePropertiesOptions {
 }
 
 export interface CrstestsChangeRootNodePermissionsParams {
-    "node_id": string | number
-    "set": Readonly<Record<string, unknown>>
-    "remove_from_subtree"?: Readonly<Record<string, unknown>>
+    node_id: string | number
+    set: Readonly<Record<string, unknown>>
+    remove_from_subtree?: Readonly<Record<string, unknown>>
 }
 
 export interface CrstestsChangeRootNodePermissionsOptions {
@@ -117,15 +119,15 @@ export interface CrstestsChangeRootNodePermissionsOptions {
 }
 
 export interface CrstestsChangeRootNodePropertiesParams {
-    "node_id": string | number
-    "name_pl"?: string
-    "name_en"?: string
-    "results_visible_to_students"?: boolean
-    "rules_visible_to_students"?: boolean
-    "description_pl"?: string
-    "description_en"?: string
-    "public"?: boolean
-    "limit_to_groups"?: "false" | readonly string[]
+    node_id: string | number
+    name_pl?: string
+    name_en?: string
+    results_visible_to_students?: boolean
+    rules_visible_to_students?: boolean
+    description_pl?: string
+    description_en?: string
+    public?: boolean
+    limit_to_groups?: "false" | readonly string[]
 }
 
 export interface CrstestsChangeRootNodePropertiesOptions {
@@ -143,9 +145,9 @@ export interface CrstestsChangeRootNodePropertiesOptions {
 }
 
 export interface CrstestsChangeTaskNodePermissionsParams {
-    "node_id": string | number
-    "set": Readonly<Record<string, unknown>>
-    "remove_from_subtree"?: Readonly<Record<string, unknown>>
+    node_id: string | number
+    set: Readonly<Record<string, unknown>>
+    remove_from_subtree?: Readonly<Record<string, unknown>>
 }
 
 export interface CrstestsChangeTaskNodePermissionsOptions {
@@ -157,19 +159,19 @@ export interface CrstestsChangeTaskNodePermissionsOptions {
 }
 
 export interface CrstestsChangeTaskNodePropertiesParams {
-    "node_id": string | number
-    "name_pl"?: string
-    "name_en"?: string
-    "results_visible_to_students"?: boolean
-    "rules_visible_to_students"?: boolean
-    "algorithm"?: string
-    "variables"?: Readonly<Record<string, unknown>>
-    "algorithm_description_pl"?: string
-    "algorithm_description_en"?: string
-    "dependencies"?: Readonly<Record<string, unknown>>
-    "points_precision"?: number
-    "points_min"?: number
-    "points_max"?: number
+    node_id: string | number
+    name_pl?: string
+    name_en?: string
+    results_visible_to_students?: boolean
+    rules_visible_to_students?: boolean
+    algorithm?: string
+    variables?: Readonly<Record<string, unknown>>
+    algorithm_description_pl?: string
+    algorithm_description_en?: string
+    dependencies?: Readonly<Record<string, unknown>>
+    points_precision?: number
+    points_min?: number
+    points_max?: number
 }
 
 export interface CrstestsChangeTaskNodePropertiesOptions {
@@ -191,9 +193,9 @@ export interface CrstestsChangeTaskNodePropertiesOptions {
 }
 
 export interface CrstestsConnectTemplateToCourseEditionParams {
-    "root_id": string | number
-    "course_id": string | number
-    "term_id": string | number
+    root_id: string | number
+    course_id: string | number
+    term_id: string | number
 }
 
 export interface CrstestsConnectTemplateToCourseEditionOptions {
@@ -204,17 +206,18 @@ export interface CrstestsConnectTemplateToCourseEditionOptions {
     accessToken?: AccessTokenCredentials
 }
 
-export type CrstestsCourseTestFields = "course_edition" | "is_limited_to_groups" | "class_groups" | "root" | `${string}[${string}]`
+export type CrstestsCourseTestFields =
+    "course_edition" | "is_limited_to_groups" | "class_groups" | "root" | `${string}[${string}]`
 export interface CrstestsCourseTestResult {
-    "course_edition"?: unknown
-    "is_limited_to_groups"?: unknown
-    "class_groups"?: unknown
-    "root"?: unknown
+    course_edition?: unknown
+    is_limited_to_groups?: unknown
+    class_groups?: unknown
+    root?: unknown
 }
 
 export interface CrstestsCourseTestParams {
-    "id": string | number
-    "fields"?: readonly CrstestsCourseTestFields[]
+    id: string | number
+    fields?: readonly CrstestsCourseTestFields[]
 }
 
 export interface CrstestsCourseTestOptions {
@@ -225,10 +228,10 @@ export interface CrstestsCourseTestOptions {
 }
 
 export interface CrstestsCreateFolderNodeParams {
-    "parent_id": string | number
-    "name_pl"?: string
-    "name_en"?: string
-    "order"?: number
+    parent_id: string | number
+    name_pl?: string
+    name_en?: string
+    order?: number
 }
 
 export interface CrstestsCreateFolderNodeOptions {
@@ -241,11 +244,11 @@ export interface CrstestsCreateFolderNodeOptions {
 }
 
 export interface CrstestsCreateGradeNodeParams {
-    "parent_id": string | number
-    "grade_type": string
-    "name_pl"?: string
-    "name_en"?: string
-    "order"?: number
+    parent_id: string | number
+    grade_type: string
+    name_pl?: string
+    name_en?: string
+    order?: number
 }
 
 export interface CrstestsCreateGradeNodeOptions {
@@ -259,10 +262,10 @@ export interface CrstestsCreateGradeNodeOptions {
 }
 
 export interface CrstestsCreateRootNodeParams {
-    "name_pl"?: string
-    "name_en"?: string
-    "description_pl"?: string
-    "description_en"?: string
+    name_pl?: string
+    name_en?: string
+    description_pl?: string
+    description_en?: string
 }
 
 export interface CrstestsCreateRootNodeOptions {
@@ -275,13 +278,13 @@ export interface CrstestsCreateRootNodeOptions {
 }
 
 export interface CrstestsCreateTaskNodeParams {
-    "parent_id": string | number
-    "name_pl"?: string
-    "name_en"?: string
-    "order"?: number
-    "points_min"?: number
-    "points_max"?: number
-    "points_precision"?: number
+    parent_id: string | number
+    name_pl?: string
+    name_en?: string
+    order?: number
+    points_min?: number
+    points_max?: number
+    points_precision?: number
 }
 
 export interface CrstestsCreateTaskNodeOptions {
@@ -297,7 +300,7 @@ export interface CrstestsCreateTaskNodeOptions {
 }
 
 export interface CrstestsDeleteSubtreeParams {
-    "node_id": string | number
+    node_id: string | number
 }
 
 export interface CrstestsDeleteSubtreeOptions {
@@ -307,9 +310,9 @@ export interface CrstestsDeleteSubtreeOptions {
 }
 
 export interface CrstestsDuplicateSubtreeParams {
-    "node_id": string | number
-    "name_pl": string
-    "name_en"?: string
+    node_id: string | number
+    name_pl: string
+    name_en?: string
 }
 
 export interface CrstestsDuplicateSubtreeOptions {
@@ -321,9 +324,9 @@ export interface CrstestsDuplicateSubtreeOptions {
 }
 
 export interface CrstestsDuplicateTreeParams {
-    "root_id": string | number
-    "name_pl": string
-    "name_en"?: string
+    root_id: string | number
+    name_pl: string
+    name_en?: string
 }
 
 export interface CrstestsDuplicateTreeOptions {
@@ -337,8 +340,8 @@ export interface CrstestsDuplicateTreeOptions {
 export type CrstestsExamineeFields = string
 
 export interface CrstestsExamineeParams {
-    "student_id": string | number
-    "fields"?: readonly CrstestsExamineeFields[]
+    student_id: string | number
+    fields?: readonly CrstestsExamineeFields[]
 }
 
 export interface CrstestsExamineeOptions {
@@ -348,24 +351,36 @@ export interface CrstestsExamineeOptions {
     accessToken?: AccessTokenCredentials
 }
 
-export type CrstestsFolderNodeFields = "node_id" | "root_id" | "parent_id" | "order" | "name" | "results_visible_to_students" | "rules_visible_to_students" | "type" | "description" | "my_permissions" | "permissions" | `${string}[${string}]`
+export type CrstestsFolderNodeFields =
+    | "node_id"
+    | "root_id"
+    | "parent_id"
+    | "order"
+    | "name"
+    | "results_visible_to_students"
+    | "rules_visible_to_students"
+    | "type"
+    | "description"
+    | "my_permissions"
+    | "permissions"
+    | `${string}[${string}]`
 export interface CrstestsFolderNodeResult {
-    "node_id"?: unknown
-    "root_id"?: unknown
-    "parent_id"?: unknown
-    "order"?: unknown
-    "name"?: unknown
-    "results_visible_to_students"?: unknown
-    "rules_visible_to_students"?: unknown
-    "type"?: unknown
-    "description"?: unknown
-    "my_permissions"?: unknown
-    "permissions"?: unknown
+    node_id?: unknown
+    root_id?: unknown
+    parent_id?: unknown
+    order?: unknown
+    name?: unknown
+    results_visible_to_students?: unknown
+    rules_visible_to_students?: unknown
+    type?: unknown
+    description?: unknown
+    my_permissions?: unknown
+    permissions?: unknown
 }
 
 export interface CrstestsFolderNodeParams {
-    "node_id": string | number
-    "fields": readonly CrstestsFolderNodeFields[]
+    node_id: string | number
+    fields: readonly CrstestsFolderNodeFields[]
 }
 
 export interface CrstestsFolderNodeOptions {
@@ -377,13 +392,13 @@ export interface CrstestsFolderNodeOptions {
 
 export type CrstestsFolderNodeDetailsFields = "points_min" | "points_max" | `${string}[${string}]`
 export interface CrstestsFolderNodeDetailsResult {
-    "points_min"?: unknown
-    "points_max"?: unknown
+    points_min?: unknown
+    points_max?: unknown
 }
 
 export interface CrstestsFolderNodeDetailsParams {
-    "id": string | number
-    "fields": readonly CrstestsFolderNodeDetailsFields[]
+    id: string | number
+    fields: readonly CrstestsFolderNodeDetailsFields[]
 }
 
 export interface CrstestsFolderNodeDetailsOptions {
@@ -393,28 +408,44 @@ export interface CrstestsFolderNodeDetailsOptions {
     accessToken?: AccessTokenCredentials
 }
 
-export type CrstestsGradeNodeFields = "node_id" | "root_id" | "parent_id" | "order" | "name" | "results_visible_to_students" | "rules_visible_to_students" | "type" | "grade_type" | "my_permissions" | "permissions" | "dependencies" | "variables" | "algorithm" | "algorithm_description" | `${string}[${string}]`
+export type CrstestsGradeNodeFields =
+    | "node_id"
+    | "root_id"
+    | "parent_id"
+    | "order"
+    | "name"
+    | "results_visible_to_students"
+    | "rules_visible_to_students"
+    | "type"
+    | "grade_type"
+    | "my_permissions"
+    | "permissions"
+    | "dependencies"
+    | "variables"
+    | "algorithm"
+    | "algorithm_description"
+    | `${string}[${string}]`
 export interface CrstestsGradeNodeResult {
-    "node_id"?: unknown
-    "root_id"?: unknown
-    "parent_id"?: unknown
-    "order"?: unknown
-    "name"?: unknown
-    "results_visible_to_students"?: unknown
-    "rules_visible_to_students"?: unknown
-    "type"?: unknown
-    "grade_type"?: unknown
-    "my_permissions"?: unknown
-    "permissions"?: unknown
-    "dependencies"?: unknown
-    "variables"?: unknown
-    "algorithm"?: unknown
-    "algorithm_description"?: unknown
+    node_id?: unknown
+    root_id?: unknown
+    parent_id?: unknown
+    order?: unknown
+    name?: unknown
+    results_visible_to_students?: unknown
+    rules_visible_to_students?: unknown
+    type?: unknown
+    grade_type?: unknown
+    my_permissions?: unknown
+    permissions?: unknown
+    dependencies?: unknown
+    variables?: unknown
+    algorithm?: unknown
+    algorithm_description?: unknown
 }
 
 export interface CrstestsGradeNodeParams {
-    "node_id": string | number
-    "fields": readonly CrstestsGradeNodeFields[]
+    node_id: string | number
+    fields: readonly CrstestsGradeNodeFields[]
 }
 
 export interface CrstestsGradeNodeOptions {
@@ -424,20 +455,28 @@ export interface CrstestsGradeNodeOptions {
     accessToken?: AccessTokenCredentials
 }
 
-export type CrstestsGradeNodeDetailsFields = "grade_type" | "dependencies" | "variables" | "algorithm" | "algorithm_description" | "students_grade" | "all_students_grades" | `${string}[${string}]`
+export type CrstestsGradeNodeDetailsFields =
+    | "grade_type"
+    | "dependencies"
+    | "variables"
+    | "algorithm"
+    | "algorithm_description"
+    | "students_grade"
+    | "all_students_grades"
+    | `${string}[${string}]`
 export interface CrstestsGradeNodeDetailsResult {
-    "grade_type"?: unknown
-    "dependencies"?: unknown
-    "variables"?: unknown
-    "algorithm"?: unknown
-    "algorithm_description"?: unknown
-    "students_grade"?: unknown
-    "all_students_grades"?: unknown
+    grade_type?: unknown
+    dependencies?: unknown
+    variables?: unknown
+    algorithm?: unknown
+    algorithm_description?: unknown
+    students_grade?: unknown
+    all_students_grades?: unknown
 }
 
 export interface CrstestsGradeNodeDetailsParams {
-    "id": string | number
-    "fields": readonly CrstestsGradeNodeDetailsFields[]
+    id: string | number
+    fields: readonly CrstestsGradeNodeDetailsFields[]
 }
 
 export interface CrstestsGradeNodeDetailsOptions {
@@ -448,7 +487,7 @@ export interface CrstestsGradeNodeDetailsOptions {
 }
 
 export interface CrstestsGroupsParams {
-    "root_id": string | number
+    root_id: string | number
 }
 
 export interface CrstestsGroupsOptions {
@@ -459,13 +498,12 @@ export interface CrstestsGroupsOptions {
 
 export type CrstestsLecturerFields = "tests" | "templates" | "terms" | `${string}[${string}]`
 export interface CrstestsLecturerResult {
-    "tests"?: unknown
-    "templates"?: unknown
-    "terms"?: unknown
+    tests?: unknown
+    templates?: unknown
+    terms?: unknown
 }
 
-export interface CrstestsLecturerParams {
-}
+export interface CrstestsLecturerParams {}
 
 export interface CrstestsLecturerOptions {
     /** Overrides the token in the client context when this endpoint accepts one. */
@@ -475,8 +513,8 @@ export interface CrstestsLecturerOptions {
 export type CrstestsLecturer2Fields = string
 
 export interface CrstestsLecturer2Params {
-    "fields"?: readonly CrstestsLecturer2Fields[]
-    "active_terms_only"?: boolean
+    fields?: readonly CrstestsLecturer2Fields[]
+    active_terms_only?: boolean
 }
 
 export interface CrstestsLecturer2Options {
@@ -487,9 +525,9 @@ export interface CrstestsLecturer2Options {
 }
 
 export interface CrstestsMoveNodeParams {
-    "node_id": string | number
-    "new_parent_id": string | number
-    "new_order": number
+    node_id: string | number
+    new_parent_id: string | number
+    new_order: number
 }
 
 export interface CrstestsMoveNodeOptions {
@@ -503,9 +541,9 @@ export interface CrstestsMoveNodeOptions {
 export type CrstestsNodeFields = string
 
 export interface CrstestsNodeParams {
-    "node_id": string | number
-    "recursive": boolean
-    "fields": readonly CrstestsNodeFields[]
+    node_id: string | number
+    recursive: boolean
+    fields: readonly CrstestsNodeFields[]
 }
 
 export interface CrstestsNodeOptions {
@@ -517,7 +555,7 @@ export interface CrstestsNodeOptions {
 }
 
 export interface CrstestsNodeGradesParams {
-    "node_id": string | number
+    node_id: string | number
 }
 
 export interface CrstestsNodeGradesOptions {
@@ -527,7 +565,7 @@ export interface CrstestsNodeGradesOptions {
 }
 
 export interface CrstestsNodePointsParams {
-    "node_id": string | number
+    node_id: string | number
 }
 
 export interface CrstestsNodePointsOptions {
@@ -538,12 +576,12 @@ export interface CrstestsNodePointsOptions {
 
 export type CrstestsNodeStatsFields = "value" | "number_of_values" | `${string}[${string}]`
 export interface CrstestsNodeStatsResult {
-    "value"?: unknown
-    "number_of_values"?: unknown
+    value?: unknown
+    number_of_values?: unknown
 }
 
 export interface CrstestsNodeStatsParams {
-    "node_id": string | number
+    node_id: string | number
 }
 
 export interface CrstestsNodeStatsOptions {
@@ -552,30 +590,48 @@ export interface CrstestsNodeStatsOptions {
     accessToken?: AccessTokenCredentials
 }
 
-export type CrstestsNode2Fields = "id" | "course_test" | "parent_id" | "order" | "name" | "description" | "results_visible_to_students" | "rules_visible_to_students" | "type" | "my_permissions" | "subnodes" | "subnodes_deep" | "task_node_details" | "folder_node_details" | "grade_node_details" | "stats" | "students_points" | `${string}[${string}]`
+export type CrstestsNode2Fields =
+    | "id"
+    | "course_test"
+    | "parent_id"
+    | "order"
+    | "name"
+    | "description"
+    | "results_visible_to_students"
+    | "rules_visible_to_students"
+    | "type"
+    | "my_permissions"
+    | "subnodes"
+    | "subnodes_deep"
+    | "task_node_details"
+    | "folder_node_details"
+    | "grade_node_details"
+    | "stats"
+    | "students_points"
+    | `${string}[${string}]`
 export interface CrstestsNode2Result {
-    "id"?: unknown
-    "course_test"?: unknown
-    "parent_id"?: unknown
-    "order"?: unknown
-    "name"?: unknown
-    "description"?: unknown
-    "results_visible_to_students"?: unknown
-    "rules_visible_to_students"?: unknown
-    "type"?: unknown
-    "my_permissions"?: unknown
-    "subnodes"?: unknown
-    "subnodes_deep"?: unknown
-    "task_node_details"?: unknown
-    "folder_node_details"?: unknown
-    "grade_node_details"?: unknown
-    "stats"?: unknown
-    "students_points"?: unknown
+    id?: unknown
+    course_test?: unknown
+    parent_id?: unknown
+    order?: unknown
+    name?: unknown
+    description?: unknown
+    results_visible_to_students?: unknown
+    rules_visible_to_students?: unknown
+    type?: unknown
+    my_permissions?: unknown
+    subnodes?: unknown
+    subnodes_deep?: unknown
+    task_node_details?: unknown
+    folder_node_details?: unknown
+    grade_node_details?: unknown
+    stats?: unknown
+    students_points?: unknown
 }
 
 export interface CrstestsNode2Params {
-    "node_id": string | number
-    "fields"?: readonly CrstestsNode2Fields[]
+    node_id: string | number
+    fields?: readonly CrstestsNode2Fields[]
 }
 
 export interface CrstestsNode2Options {
@@ -587,12 +643,11 @@ export interface CrstestsNode2Options {
 
 export type CrstestsParticipantFields = "tests" | "terms" | `${string}[${string}]`
 export interface CrstestsParticipantResult {
-    "tests"?: unknown
-    "terms"?: unknown
+    tests?: unknown
+    terms?: unknown
 }
 
-export interface CrstestsParticipantParams {
-}
+export interface CrstestsParticipantParams {}
 
 export interface CrstestsParticipantOptions {
     /** Overrides the token in the client context when this endpoint accepts one. */
@@ -602,8 +657,8 @@ export interface CrstestsParticipantOptions {
 export type CrstestsParticipant2Fields = string
 
 export interface CrstestsParticipant2Params {
-    "fields"?: readonly CrstestsParticipant2Fields[]
-    "active_terms_only"?: boolean
+    fields?: readonly CrstestsParticipant2Fields[]
+    active_terms_only?: boolean
 }
 
 export interface CrstestsParticipant2Options {
@@ -613,35 +668,49 @@ export interface CrstestsParticipant2Options {
     accessToken?: AccessTokenCredentials
 }
 
-export interface CrstestsPublicTemplatesParams {
-}
+export interface CrstestsPublicTemplatesParams {}
 
 export interface CrstestsPublicTemplatesOptions {
     /** Overrides the token in the client context when this endpoint accepts one. */
     accessToken?: AccessTokenCredentials
 }
 
-export type CrstestsRootNodeFields = "node_id" | "root_id" | "parent_id" | "order" | "name" | "results_visible_to_students" | "rules_visible_to_students" | "type" | "public" | "limit_to_groups" | "course_edition" | "description" | "my_permissions" | "permissions" | `${string}[${string}]`
+export type CrstestsRootNodeFields =
+    | "node_id"
+    | "root_id"
+    | "parent_id"
+    | "order"
+    | "name"
+    | "results_visible_to_students"
+    | "rules_visible_to_students"
+    | "type"
+    | "public"
+    | "limit_to_groups"
+    | "course_edition"
+    | "description"
+    | "my_permissions"
+    | "permissions"
+    | `${string}[${string}]`
 export interface CrstestsRootNodeResult {
-    "node_id"?: unknown
-    "root_id"?: unknown
-    "parent_id"?: unknown
-    "order"?: unknown
-    "name"?: unknown
-    "results_visible_to_students"?: unknown
-    "rules_visible_to_students"?: unknown
-    "type"?: unknown
-    "public"?: unknown
-    "limit_to_groups"?: unknown
-    "course_edition"?: unknown
-    "description"?: unknown
-    "my_permissions"?: unknown
-    "permissions"?: unknown
+    node_id?: unknown
+    root_id?: unknown
+    parent_id?: unknown
+    order?: unknown
+    name?: unknown
+    results_visible_to_students?: unknown
+    rules_visible_to_students?: unknown
+    type?: unknown
+    public?: unknown
+    limit_to_groups?: unknown
+    course_edition?: unknown
+    description?: unknown
+    my_permissions?: unknown
+    permissions?: unknown
 }
 
 export interface CrstestsRootNodeParams {
-    "node_id": string | number
-    "fields": readonly CrstestsRootNodeFields[]
+    node_id: string | number
+    fields: readonly CrstestsRootNodeFields[]
 }
 
 export interface CrstestsRootNodeOptions {
@@ -654,8 +723,8 @@ export interface CrstestsRootNodeOptions {
 export type CrstestsRootNodesFields = string
 
 export interface CrstestsRootNodesParams {
-    "node_ids": readonly (string | number)[]
-    "fields": readonly CrstestsRootNodesFields[]
+    node_ids: readonly (string | number)[]
+    fields: readonly CrstestsRootNodesFields[]
 }
 
 export interface CrstestsRootNodesOptions {
@@ -665,21 +734,30 @@ export interface CrstestsRootNodesOptions {
     accessToken?: AccessTokenCredentials
 }
 
-export type CrstestsStudentGradeFields = "grade_value" | "automatic_grade_value" | "is_editable" | "private_comment" | "comment" | "grader" | "last_changed" | "student" | `${string}[${string}]`
+export type CrstestsStudentGradeFields =
+    | "grade_value"
+    | "automatic_grade_value"
+    | "is_editable"
+    | "private_comment"
+    | "comment"
+    | "grader"
+    | "last_changed"
+    | "student"
+    | `${string}[${string}]`
 export interface CrstestsStudentGradeResult {
-    "grade_value"?: unknown
-    "automatic_grade_value"?: unknown
-    "is_editable"?: unknown
-    "private_comment"?: unknown
-    "comment"?: unknown
-    "grader"?: unknown
-    "last_changed"?: unknown
-    "student"?: unknown
+    grade_value?: unknown
+    automatic_grade_value?: unknown
+    is_editable?: unknown
+    private_comment?: unknown
+    comment?: unknown
+    grader?: unknown
+    last_changed?: unknown
+    student?: unknown
 }
 
 export interface CrstestsStudentGradeParams {
-    "node_id": string | number
-    "fields"?: readonly CrstestsStudentGradeFields[]
+    node_id: string | number
+    fields?: readonly CrstestsStudentGradeFields[]
 }
 
 export interface CrstestsStudentGradeOptions {
@@ -689,20 +767,28 @@ export interface CrstestsStudentGradeOptions {
     accessToken?: AccessTokenCredentials
 }
 
-export type CrstestsStudentPointFields = "points" | "automatic_points" | "comment" | "grader" | "student" | "last_changed" | "is_editable" | `${string}[${string}]`
+export type CrstestsStudentPointFields =
+    | "points"
+    | "automatic_points"
+    | "comment"
+    | "grader"
+    | "student"
+    | "last_changed"
+    | "is_editable"
+    | `${string}[${string}]`
 export interface CrstestsStudentPointResult {
-    "points"?: unknown
-    "automatic_points"?: unknown
-    "comment"?: unknown
-    "grader"?: unknown
-    "student"?: unknown
-    "last_changed"?: unknown
-    "is_editable"?: unknown
+    points?: unknown
+    automatic_points?: unknown
+    comment?: unknown
+    grader?: unknown
+    student?: unknown
+    last_changed?: unknown
+    is_editable?: unknown
 }
 
 export interface CrstestsStudentPointParams {
-    "node_id": string | number
-    "fields"?: readonly CrstestsStudentPointFields[]
+    node_id: string | number
+    fields?: readonly CrstestsStudentPointFields[]
 }
 
 export interface CrstestsStudentPointOptions {
@@ -713,7 +799,7 @@ export interface CrstestsStudentPointOptions {
 }
 
 export interface CrstestsSubscribeParams {
-    "node_id": string | number
+    node_id: string | number
 }
 
 export interface CrstestsSubscribeOptions {
@@ -722,30 +808,48 @@ export interface CrstestsSubscribeOptions {
     accessToken?: AccessTokenCredentials
 }
 
-export type CrstestsTaskNodeFields = "node_id" | "root_id" | "parent_id" | "order" | "name" | "results_visible_to_students" | "rules_visible_to_students" | "type" | "points_min" | "points_max" | "points_precision" | "my_permissions" | "permissions" | "dependencies" | "variables" | "algorithm" | "algorithm_description" | `${string}[${string}]`
+export type CrstestsTaskNodeFields =
+    | "node_id"
+    | "root_id"
+    | "parent_id"
+    | "order"
+    | "name"
+    | "results_visible_to_students"
+    | "rules_visible_to_students"
+    | "type"
+    | "points_min"
+    | "points_max"
+    | "points_precision"
+    | "my_permissions"
+    | "permissions"
+    | "dependencies"
+    | "variables"
+    | "algorithm"
+    | "algorithm_description"
+    | `${string}[${string}]`
 export interface CrstestsTaskNodeResult {
-    "node_id"?: unknown
-    "root_id"?: unknown
-    "parent_id"?: unknown
-    "order"?: unknown
-    "name"?: unknown
-    "results_visible_to_students"?: unknown
-    "rules_visible_to_students"?: unknown
-    "type"?: unknown
-    "points_min"?: unknown
-    "points_max"?: unknown
-    "points_precision"?: unknown
-    "my_permissions"?: unknown
-    "permissions"?: unknown
-    "dependencies"?: unknown
-    "variables"?: unknown
-    "algorithm"?: unknown
-    "algorithm_description"?: unknown
+    node_id?: unknown
+    root_id?: unknown
+    parent_id?: unknown
+    order?: unknown
+    name?: unknown
+    results_visible_to_students?: unknown
+    rules_visible_to_students?: unknown
+    type?: unknown
+    points_min?: unknown
+    points_max?: unknown
+    points_precision?: unknown
+    my_permissions?: unknown
+    permissions?: unknown
+    dependencies?: unknown
+    variables?: unknown
+    algorithm?: unknown
+    algorithm_description?: unknown
 }
 
 export interface CrstestsTaskNodeParams {
-    "node_id": string | number
-    "fields": readonly CrstestsTaskNodeFields[]
+    node_id: string | number
+    fields: readonly CrstestsTaskNodeFields[]
 }
 
 export interface CrstestsTaskNodeOptions {
@@ -755,22 +859,32 @@ export interface CrstestsTaskNodeOptions {
     accessToken?: AccessTokenCredentials
 }
 
-export type CrstestsTaskNodeDetailsFields = "points_min" | "points_max" | "points_precision" | "dependencies" | "variables" | "algorithm" | "algorithm_description" | "students_points" | "all_students_points" | `${string}[${string}]`
+export type CrstestsTaskNodeDetailsFields =
+    | "points_min"
+    | "points_max"
+    | "points_precision"
+    | "dependencies"
+    | "variables"
+    | "algorithm"
+    | "algorithm_description"
+    | "students_points"
+    | "all_students_points"
+    | `${string}[${string}]`
 export interface CrstestsTaskNodeDetailsResult {
-    "points_min"?: unknown
-    "points_max"?: unknown
-    "points_precision"?: unknown
-    "dependencies"?: unknown
-    "variables"?: unknown
-    "algorithm"?: unknown
-    "algorithm_description"?: unknown
-    "students_points"?: unknown
-    "all_students_points"?: unknown
+    points_min?: unknown
+    points_max?: unknown
+    points_precision?: unknown
+    dependencies?: unknown
+    variables?: unknown
+    algorithm?: unknown
+    algorithm_description?: unknown
+    students_points?: unknown
+    all_students_points?: unknown
 }
 
 export interface CrstestsTaskNodeDetailsParams {
-    "id": string | number
-    "fields"?: readonly CrstestsTaskNodeDetailsFields[]
+    id: string | number
+    fields?: readonly CrstestsTaskNodeDetailsFields[]
 }
 
 export interface CrstestsTaskNodeDetailsOptions {
@@ -781,7 +895,7 @@ export interface CrstestsTaskNodeDetailsOptions {
 }
 
 export interface CrstestsUnsubscribeParams {
-    "node_id": string | number
+    node_id: string | number
 }
 
 export interface CrstestsUnsubscribeOptions {
@@ -791,8 +905,8 @@ export interface CrstestsUnsubscribeOptions {
 }
 
 export interface CrstestsUpdateGradesParams {
-    "node_id": string | number
-    "new_grades": Readonly<Record<string, unknown>>
+    node_id: string | number
+    new_grades: Readonly<Record<string, unknown>>
 }
 
 export interface CrstestsUpdateGradesOptions {
@@ -803,8 +917,8 @@ export interface CrstestsUpdateGradesOptions {
 }
 
 export interface CrstestsUpdatePointsParams {
-    "new_points": Readonly<Record<string, unknown>>
-    "node_id": string | number
+    new_points: Readonly<Record<string, unknown>>
+    node_id: string | number
 }
 
 export interface CrstestsUpdatePointsOptions {
@@ -815,7 +929,7 @@ export interface CrstestsUpdatePointsOptions {
 }
 
 export interface CrstestsUserGradeParams {
-    "node_id": string | number
+    node_id: string | number
 }
 
 export interface CrstestsUserGradeOptions {
@@ -825,9 +939,9 @@ export interface CrstestsUserGradeOptions {
 }
 
 export interface CrstestsUserGradeModifiedParams {
-    "operation": string
-    "node_id": string | number
-    "related_user_ids": readonly (string | number)[]
+    operation: string
+    node_id: string | number
+    related_user_ids: readonly (string | number)[]
 }
 
 export interface CrstestsUserGradeModifiedOptions {
@@ -839,7 +953,7 @@ export interface CrstestsUserGradeModifiedOptions {
 }
 
 export interface CrstestsUserGradesParams {
-    "node_ids": readonly (string | number)[]
+    node_ids: readonly (string | number)[]
 }
 
 export interface CrstestsUserGradesOptions {
@@ -849,7 +963,7 @@ export interface CrstestsUserGradesOptions {
 }
 
 export interface CrstestsUserGradesModifiedParams {
-    "user_grade_modified_params": string
+    user_grade_modified_params: string
 }
 
 export interface CrstestsUserGradesModifiedOptions {
@@ -859,7 +973,7 @@ export interface CrstestsUserGradesModifiedOptions {
 }
 
 export interface CrstestsUserPointParams {
-    "node_id": string | number
+    node_id: string | number
 }
 
 export interface CrstestsUserPointOptions {
@@ -869,9 +983,9 @@ export interface CrstestsUserPointOptions {
 }
 
 export interface CrstestsUserPointModifiedParams {
-    "operation": string
-    "node_id": string | number
-    "related_user_ids": readonly (string | number)[]
+    operation: string
+    node_id: string | number
+    related_user_ids: readonly (string | number)[]
 }
 
 export interface CrstestsUserPointModifiedOptions {
@@ -883,7 +997,7 @@ export interface CrstestsUserPointModifiedOptions {
 }
 
 export interface CrstestsUserPointsParams {
-    "node_ids": readonly (string | number)[]
+    node_ids: readonly (string | number)[]
 }
 
 export interface CrstestsUserPointsOptions {
@@ -893,7 +1007,7 @@ export interface CrstestsUserPointsOptions {
 }
 
 export interface CrstestsUserPointsModifiedParams {
-    "user_point_modified_params": string
+    user_point_modified_params: string
 }
 
 export interface CrstestsUserPointsModifiedOptions {
@@ -901,3 +1015,5 @@ export interface CrstestsUserPointsModifiedOptions {
     /** Overrides the token in the client context when this endpoint accepts one. */
     accessToken?: AccessTokenCredentials
 }
+
+export type * from "@/services/crstests/types/expanded"
