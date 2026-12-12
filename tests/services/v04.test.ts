@@ -17,9 +17,9 @@ import {
 
 import { MockRequestExecutor } from "../helpers/mockRequestExecutor.js"
 
-test("v0.4 covers every method in its four service modules", () => {
+test("Course-test and exam-report services cover their current published methods", () => {
     const modules = [
-        ["crstests", crstestsEndpoints, 54],
+        ["crstests", crstestsEndpoints, 55],
         ["examrep", examrepEndpoints, 6],
         ["examrep2", examrep2Endpoints, 13],
         ["theses", thesesEndpoints, 11],
@@ -34,7 +34,7 @@ test("v0.4 covers every method in its four service modules", () => {
             paths.add(endpoint.path)
         }
     }
-    assert.equal(paths.size, 84)
+    assert.equal(paths.size, 85)
 })
 
 test("v0.4 services map options, tokens, and JSON batch arguments", async () => {
@@ -45,8 +45,14 @@ test("v0.4 services map options, tokens, and JSON batch arguments", async () => 
     const theses = new ThesesService(request)
     const accessToken = { token: "access", secret: "secret" }
 
-    await crstests.updateGrades({ nodeId: 42, newGrades: { "123": { grade_value: "5" } }, accessToken })
-    await crstests.userGradesModified({ userGradeModifiedParams: [{ node_id: 42, operation: "update" }] })
+    await crstests.updateGrades({
+        nodeId: 42,
+        newGrades: { "123": { grade_value: "5" } },
+        accessToken,
+    })
+    await crstests.userGradesModified({
+        userGradeModifiedParams: [{ node_id: 42, operation: "update" }],
+    })
     await examrep.getUser2({ termIds: ["2026Z", "2026L"], fields: ["id"], accessToken })
     await examrep2.updateStudentGrade({
         studentId: "s1",
@@ -122,19 +128,34 @@ test("v0.4 enforces user and administrator requirements before dispatch", async 
         dispatches += 1
         return new Response("{}", { status: 200 })
     }
-    const publicClient = new UsosClient({ baseUrl: "https://apps.usos.uj.edu.pl", fetch: fetchMock })
+    const publicClient = new UsosClient({
+        baseUrl: "https://apps.usos.uj.edu.pl",
+        fetch: fetchMock,
+    })
     const consumerClient = new UsosClient({
         baseUrl: "https://apps.usos.uj.edu.pl",
         consumer: { key: "key", secret: "secret" },
         fetch: fetchMock,
     })
 
-    await assert.rejects(() => publicClient.examrep2.updateStudentGrade({
-        studentId: "s1", examrepId: "e1", examrepSessionNumber: 1,
-    }), UsosAuthenticationError)
-    await assert.rejects(() => consumerClient.examrep2.updateStudentGrade({
-        studentId: "s1", examrepId: "e1", examrepSessionNumber: 1,
-    }), UsosAuthenticationError)
+    await assert.rejects(
+        () =>
+            publicClient.examrep2.updateStudentGrade({
+                studentId: "s1",
+                examrepId: "e1",
+                examrepSessionNumber: 1,
+            }),
+        UsosAuthenticationError,
+    )
+    await assert.rejects(
+        () =>
+            consumerClient.examrep2.updateStudentGrade({
+                studentId: "s1",
+                examrepId: "e1",
+                examrepSessionNumber: 1,
+            }),
+        UsosAuthenticationError,
+    )
     await assert.rejects(() => consumerClient.crstests.createRootNode(), UsosAuthenticationError)
     assert.equal(dispatches, 0)
 
@@ -153,7 +174,10 @@ test("v0.4 uses pipe selectors for reads and POST for grade changes", async () =
         baseUrl: "https://apps.usos.uj.edu.pl",
         consumer: { key: "key", secret: "secret" },
         fetch: async (input, init) => {
-            dispatched.push({ url: new URL(input instanceof Request ? input.url : input), method: init?.method })
+            dispatched.push({
+                url: new URL(input instanceof Request ? input.url : input),
+                method: init?.method,
+            })
             return new Response("{}", { status: 200 })
         },
     }).withAccessToken({ token: "access", secret: "access-secret" })

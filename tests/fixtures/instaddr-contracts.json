@@ -1,0 +1,216 @@
+[
+  {
+    "method": "getAllAddresses",
+    "path": "services/instaddr/all",
+    "options": {
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "create",
+    "path": "services/instaddr/create",
+    "options": {
+      "name": {
+        "pl": "Nazwa"
+      },
+      "email": "item-1",
+      "facId": "item-1",
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "name": {
+        "pl": "Nazwa"
+      },
+      "email": "item-1",
+      "fac_id": "item-1"
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "delete",
+    "path": "services/instaddr/delete",
+    "options": {
+      "instAddressIds": ["item-1", "item-2"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "inst_address_ids": ["item-1", "item-2"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "getAddress",
+    "path": "services/instaddr/inst_address",
+    "options": {
+      "instAddressId": "item-1",
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "inst_address_id": "item-1",
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["mailclient"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getAddresses",
+    "path": "services/instaddr/inst_addresses",
+    "options": {
+      "instAddressIds": ["item-1", "item-2"],
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "inst_address_ids": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "update",
+    "path": "services/instaddr/update",
+    "options": {
+      "instAddressId": "item-1",
+      "name": {
+        "pl": "Nazwa"
+      },
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "inst_address_id": "item-1",
+      "name": {
+        "pl": "Nazwa"
+      }
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "updateUser",
+    "path": "services/instaddr/update_user",
+    "options": {
+      "userId": "item-1",
+      "instAddressIds": ["item-1", "item-2"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "user_id": "item-1",
+      "inst_address_ids": ["item-1", "item-2"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "getUserAddresses",
+    "path": "services/instaddr/user",
+    "options": {
+      "fields": ["id"],
+      "userId": "item-1",
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "fields": ["id"],
+      "user_id": "item-1"
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  }
+]

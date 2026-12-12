@@ -1,0 +1,42 @@
+[
+  {
+    "path": "services/apistlog/raw",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "sslRequired": false,
+      "administrativeOnly": true
+    },
+    "params": {
+      "period_length": "item-1",
+      "period_start": "item-1",
+      "method_filter": "item-1",
+      "fields": ["all_calls"],
+      "subperiod": "total",
+      "order_by": ["-all_calls"],
+      "limit": 0
+    }
+  },
+  {
+    "path": "services/apistlog/formatted",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "sslRequired": false,
+      "administrativeOnly": true
+    },
+    "params": {
+      "period_length": "item-1",
+      "period_start": "item-1",
+      "method_filter": "item-1",
+      "fields": ["all_calls"],
+      "subperiod": "total",
+      "order_by": ["-all_calls"],
+      "limit": 0
+    }
+  }
+]

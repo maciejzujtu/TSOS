@@ -1,0 +1,86 @@
+[
+  {
+    "key": "createLink",
+    "method": "createLink",
+    "path": "services/fileshare/create_link",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "ignored",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "blob_id",
+        "option": "blobId",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "filename",
+        "option": "filename",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "content_type",
+        "option": "contentType",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "prefer_save",
+        "option": "preferSave",
+        "type": "boolean",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "parseLink",
+    "method": "parseLink",
+    "path": "services/fileshare/parse_link",
+    "http": "GET",
+    "response": "json",
+    "consumer": "ignored",
+    "token": "ignored",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "link",
+        "option": "link",
+        "type": "string",
+        "required": true,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "set404",
+    "method": "setNotFoundUrl",
+    "path": "services/fileshare/set_404",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "ignored",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "url",
+        "option": "url",
+        "type": "string",
+        "required": true,
+        "json": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "path": "services/crstests/test_algorithm",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["crstests"]
+    },
+    "params": {
+      "node_id": "item-1",
+      "algorithm": "item-1",
+      "variables": "item-1",
+      "parameters": "item-1"
+    },
+    "token": { "token": "access", "secret": "access-secret" }
+  }
+]

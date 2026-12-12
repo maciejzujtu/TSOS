@@ -1,0 +1,211 @@
+[
+  {
+    "key": "checkMessageStatus",
+    "method": "checkMessageStatus",
+    "path": "services/mailing/check_message_status",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "ignored",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "message_id",
+        "option": "messageId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "checkMessagesStatus",
+    "method": "checkMessagesStatus",
+    "path": "services/mailing/check_messages_status",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "ignored",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "message_ids",
+        "option": "messageIds",
+        "type": "readonly UsosId[]",
+        "required": true,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "sendSimpleByTemplate",
+    "method": "sendSimpleByTemplate",
+    "path": "services/mailing/send_simple_by_template",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "ignored",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "subject_template",
+        "option": "subjectTemplate",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "content_template",
+        "option": "contentTemplate",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "recipients",
+        "option": "recipients",
+        "type": "readonly MailingTemplateRecipient[]",
+        "required": true,
+        "json": true
+      },
+      {
+        "wire": "from_name",
+        "option": "fromName",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "from_email",
+        "option": "fromEmail",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "send_summary_to",
+        "option": "sendSummaryTo",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "lang",
+        "option": "lang",
+        "type": "\"pl\" | \"en\"",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "sendSimpleMessage",
+    "method": "sendSimpleMessage",
+    "path": "services/mailing/send_simple_message",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "ignored",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "subject",
+        "option": "subject",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "content",
+        "option": "content",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "recipients",
+        "option": "recipients",
+        "type": "readonly string[]",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "from_name",
+        "option": "fromName",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "content_format",
+        "option": "contentFormat",
+        "type": "MailingContentFormat",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "from_email",
+        "option": "fromEmail",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "send_summary_to",
+        "option": "sendSummaryTo",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "lang",
+        "option": "lang",
+        "type": "\"pl\" | \"en\"",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "sendSimpleMessages",
+    "method": "sendSimpleMessages",
+    "path": "services/mailing/send_simple_messages",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "ignored",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "param_sets",
+        "option": "paramSets",
+        "type": "readonly MailingSimpleMessageInput[]",
+        "required": true,
+        "json": true
+      }
+    ]
+  },
+  {
+    "key": "systemStatus",
+    "method": "getSystemStatus",
+    "path": "services/mailing/system_status",
+    "http": "GET",
+    "response": "json",
+    "consumer": "optional",
+    "token": "ignored",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": []
+  }
+]

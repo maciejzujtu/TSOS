@@ -1,0 +1,1045 @@
+[
+  {
+    "key": "acceptParticipant",
+    "method": "acceptParticipant",
+    "path": "services/meetings/accept_participant",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "participant_id",
+        "option": "participantId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "message_lang_code",
+        "option": "messageLangCode",
+        "type": "\"pl\" | \"en\"",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "availableMeetings",
+    "method": "getAvailableMeetings",
+    "path": "services/meetings/available_meetings",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "cart",
+    "method": "getCart",
+    "path": "services/meetings/cart",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingParticipantField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "courseMeetings",
+    "method": "getCourseMeetings",
+    "path": "services/meetings/course_meetings",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "course_id",
+        "option": "courseId",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "coursesWithMeetings",
+    "method": "getCoursesWithMeetings",
+    "path": "services/meetings/courses_with_meetings",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingsCourseUnitField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "deleteNote",
+    "method": "deleteNote",
+    "path": "services/meetings/delete_note",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "note_id",
+        "option": "noteId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "note_type",
+        "option": "noteType",
+        "type": "MeetingNoteType",
+        "required": true,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "generateMeetingDates",
+    "method": "generateMeetingDates",
+    "path": "services/meetings/generate_meeting_dates",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "start_date",
+        "option": "startDate",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "end_date",
+        "option": "endDate",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "number",
+        "option": "number",
+        "type": "number",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "frequency",
+        "option": "frequency",
+        "type": "MeetingFrequency",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "use_calendar",
+        "option": "useCalendar",
+        "type": "boolean",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "week_day",
+        "option": "weekDay",
+        "type": "number",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "fac_id",
+        "option": "facId",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "start_even",
+        "option": "startEven",
+        "type": "boolean",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "getMeetingSubstantiations",
+    "method": "getMeetingSubstantiations",
+    "path": "services/meetings/get_meeting_substantiations",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "optional",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "fac_id",
+        "option": "facId",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "with_parents",
+        "option": "withParents",
+        "type": "boolean",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingSubstantiationField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "getNote",
+    "method": "getNote",
+    "path": "services/meetings/get_note",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "fac_id",
+        "option": "facId",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "term_id",
+        "option": "termId",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "user_id",
+        "option": "userId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "note_type",
+        "option": "noteType",
+        "type": "MeetingNoteType",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingNoteField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "getRejectionSubstantiations",
+    "method": "getRejectionSubstantiations",
+    "path": "services/meetings/get_rejection_substantiations",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "optional",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "fac_id",
+        "option": "facId",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "with_parents",
+        "option": "withParents",
+        "type": "boolean",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingSubstantiationField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "lecturer",
+    "method": "getLecturer",
+    "path": "services/meetings/lecturer",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "user_id",
+        "option": "userId",
+        "type": "UsosId",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "lecturerMeetingDates",
+    "method": "getLecturerMeetingDates",
+    "path": "services/meetings/lecturer_meeting_dates",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "meeting_id",
+        "option": "meetingId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingDateField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "meeting",
+    "method": "getMeeting",
+    "path": "services/meetings/meeting",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "meeting_id",
+        "option": "meetingId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "meetingAllDates",
+    "method": "getMeetingAllDates",
+    "path": "services/meetings/meeting_all_dates",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "meeting_id",
+        "option": "meetingId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingDateField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "meetingDate",
+    "method": "getMeetingDate",
+    "path": "services/meetings/meeting_date",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "meeting_date_id",
+        "option": "meetingDateId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingDateField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "meetingDateParticipants",
+    "method": "getMeetingDateParticipants",
+    "path": "services/meetings/meeting_date_participants",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "meeting_date_id",
+        "option": "meetingDateId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingParticipantField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "meetingDates",
+    "method": "getMeetingDates",
+    "path": "services/meetings/meeting_dates",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "meeting_date_ids",
+        "option": "meetingDateIds",
+        "type": "readonly UsosId[]",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingDateField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "meetings",
+    "method": "getMeetings",
+    "path": "services/meetings/meetings",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "meeting_ids",
+        "option": "meetingIds",
+        "type": "readonly UsosId[]",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "note",
+    "method": "getNoteInstance",
+    "path": "services/meetings/note",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "id",
+        "option": "id",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingNoteInstanceField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "openMeetingDates",
+    "method": "getOpenMeetingDates",
+    "path": "services/meetings/open_meeting_dates",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "lecturer_id",
+        "option": "lecturerId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingDateField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "participant",
+    "method": "getParticipant",
+    "path": "services/meetings/participant",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "participant_id",
+        "option": "participantId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingParticipantField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "participants",
+    "method": "getParticipants",
+    "path": "services/meetings/participants",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "participant_ids",
+        "option": "participantIds",
+        "type": "readonly UsosId[]",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingParticipantField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "putNote",
+    "method": "putNote",
+    "path": "services/meetings/put_note",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "fac_id",
+        "option": "facId",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "term_id",
+        "option": "termId",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "user_id",
+        "option": "userId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "note_type",
+        "option": "noteType",
+        "type": "MeetingNoteType",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "content",
+        "option": "content",
+        "type": "string",
+        "required": true,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "rejectParticipant",
+    "method": "rejectParticipant",
+    "path": "services/meetings/reject_participant",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "participant_id",
+        "option": "participantId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "substantiation_id",
+        "option": "substantiationId",
+        "type": "UsosId",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "substantiation_message",
+        "option": "substantiationMessage",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "message_lang_code",
+        "option": "messageLangCode",
+        "type": "\"pl\" | \"en\"",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "searchMeetingDates",
+    "method": "searchMeetingDates",
+    "path": "services/meetings/search_meeting_dates",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "meeting_id",
+        "option": "meetingId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingDateField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "signOff",
+    "method": "signOff",
+    "path": "services/meetings/sign_off",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "meeting_date_id",
+        "option": "meetingDateId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "message_lang_code",
+        "option": "messageLangCode",
+        "type": "\"pl\" | \"en\"",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "signUp",
+    "method": "signUp",
+    "path": "services/meetings/sign_up",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "meeting_date_id",
+        "option": "meetingDateId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "substantiation_id",
+        "option": "substantiationId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "substantiation_message",
+        "option": "substantiationMessage",
+        "type": "string",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "signUpNonUsosPerson",
+    "method": "signUpNonUsosPerson",
+    "path": "services/meetings/sign_up_non_usos_person",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "meeting_date_id",
+        "option": "meetingDateId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "first_name",
+        "option": "firstName",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "last_name",
+        "option": "lastName",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "status",
+        "option": "status",
+        "type": "\"accepted\" | \"waiting\"",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "email",
+        "option": "email",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "contact_data",
+        "option": "contactData",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "substantiation_id",
+        "option": "substantiationId",
+        "type": "UsosId",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "substantiation_message",
+        "option": "substantiationMessage",
+        "type": "string",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "signUpSpecificUser",
+    "method": "signUpSpecificUser",
+    "path": "services/meetings/sign_up_specific_user",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "user_id",
+        "option": "userId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "meeting_date_id",
+        "option": "meetingDateId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "status",
+        "option": "status",
+        "type": "\"accepted\" | \"waiting\"",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "substantiation_id",
+        "option": "substantiationId",
+        "type": "UsosId",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "substantiation_message",
+        "option": "substantiationMessage",
+        "type": "string",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "substantiation",
+    "method": "getSubstantiation",
+    "path": "services/meetings/substantiation",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "optional",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "id",
+        "option": "id",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingSubstantiationField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "userCalendar",
+    "method": "getUserCalendar",
+    "path": "services/meetings/user_calendar",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "lecturer_id",
+        "option": "lecturerId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "start",
+        "option": "start",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "days",
+        "option": "days",
+        "type": "number",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MeetingDateField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  }
+]

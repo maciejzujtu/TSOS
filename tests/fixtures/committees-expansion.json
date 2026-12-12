@@ -1,0 +1,73 @@
+[
+  {
+    "path": "services/committees/committee",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "optional",
+      "token": "optional",
+      "sslRequired": false
+    },
+    "params": {
+      "id": "item-1",
+      "fields": ["id"]
+    },
+    "token": {
+      "token": "access",
+      "secret": "access-secret"
+    }
+  },
+  {
+    "path": "services/committees/committees_index",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "optional",
+      "token": "optional",
+      "sslRequired": false
+    },
+    "params": {
+      "faculty_id": "item-1",
+      "with_subfaculties": false,
+      "fields": ["id"]
+    },
+    "token": {
+      "token": "access",
+      "secret": "access-secret"
+    }
+  },
+  {
+    "path": "services/committees/function",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "optional",
+      "token": "optional",
+      "sslRequired": false
+    },
+    "params": {
+      "id": "item-1",
+      "fields": ["id"]
+    },
+    "token": {
+      "token": "access",
+      "secret": "access-secret"
+    }
+  },
+  {
+    "path": "services/committees/member",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "sslRequired": true,
+      "administrativeOnly": true
+    },
+    "params": {
+      "committee_id": "item-1",
+      "user_id": "item-1",
+      "fields": ["user"]
+    }
+  }
+]

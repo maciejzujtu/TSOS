@@ -1,0 +1,58 @@
+[
+  {
+    "path": "services/guide/chapter",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "required", "token": "optional", "sslRequired": true },
+    "params": { "chapter_id": "item-1", "lang": "pl", "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/guide/chapters",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "required", "token": "optional", "sslRequired": true },
+    "params": { "chapter_ids": ["1", "2"], "lang": "pl", "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/guide/entry",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "required", "token": "optional", "sslRequired": true },
+    "params": { "entry_id": "item-1", "lang": "pl", "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/guide/entries",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "required", "token": "optional", "sslRequired": true },
+    "params": { "entry_ids": ["1", "2"], "lang": "pl", "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/guide/guide",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "required", "token": "optional", "sslRequired": true },
+    "params": { "lang": "pl", "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/guide/page",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "required", "token": "optional", "sslRequired": true },
+    "params": { "page_id": "item-1", "lang": "pl", "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/guide/pages",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "required", "token": "optional", "sslRequired": true },
+    "params": { "page_ids": ["1", "2"], "lang": "pl", "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  }
+]

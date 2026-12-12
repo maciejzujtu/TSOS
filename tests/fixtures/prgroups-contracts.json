@@ -1,0 +1,304 @@
+[
+  {
+    "method": "getAdminGroups",
+    "path": "services/prgroups/admin",
+    "options": {
+      "userId": "item-1",
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "user_id": "item-1",
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": ["studies"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "autoAssignUsers",
+    "path": "services/prgroups/auto_assign_users",
+    "options": {
+      "descriptorId": "item-1"
+    },
+    "params": {
+      "descriptor_id": "item-1"
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "createDescriptor",
+    "path": "services/prgroups/create_descriptor",
+    "options": {
+      "source": "item-1",
+      "dryRun": false
+    },
+    "params": {
+      "source": "item-1",
+      "dry_run": false
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "deleteDescriptors",
+    "path": "services/prgroups/delete_descriptors",
+    "options": {
+      "descriptorIds": ["item-1", "item-2"]
+    },
+    "params": {
+      "descriptor_ids": ["item-1", "item-2"]
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "getDescriptor",
+    "path": "services/prgroups/descriptor",
+    "options": {
+      "descriptorId": "item-1",
+      "fields": ["id"]
+    },
+    "params": {
+      "descriptor_id": "item-1",
+      "fields": ["id"]
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getDescriptors",
+    "path": "services/prgroups/descriptors",
+    "options": {
+      "descriptorIds": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "params": {
+      "descriptor_ids": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getAllDescriptors",
+    "path": "services/prgroups/descriptors_all",
+    "options": {
+      "fields": ["id"]
+    },
+    "params": {
+      "fields": ["id"]
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getPrimaryGroup",
+    "path": "services/prgroups/primary_group",
+    "options": {
+      "primaryGroupId": "item-1",
+      "userId": "item-1",
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "primary_group_id": "item-1",
+      "user_id": "item-1",
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": ["studies"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getPrimaryGroups",
+    "path": "services/prgroups/primary_groups",
+    "options": {
+      "primaryGroupIds": ["item-1", "item-2"],
+      "userId": "item-1",
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "primary_group_ids": ["item-1", "item-2"],
+      "user_id": "item-1",
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": ["studies"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getSchema",
+    "path": "services/prgroups/schema",
+    "options": {},
+    "params": null,
+    "hasToken": false,
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "text"
+  },
+  {
+    "method": "updateDescriptor",
+    "path": "services/prgroups/update_descriptor",
+    "options": {
+      "descriptorId": "item-1",
+      "source": "item-1",
+      "dryRun": false
+    },
+    "params": {
+      "descriptor_id": "item-1",
+      "source": "item-1",
+      "dry_run": false
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "updateUser",
+    "path": "services/prgroups/update_user",
+    "options": {
+      "userId": "item-1",
+      "primaryGroupIds": ["item-1", "item-2"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "user_id": "item-1",
+      "primary_group_ids": ["item-1", "item-2"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "getUserGroups",
+    "path": "services/prgroups/user",
+    "options": {
+      "userId": "item-1",
+      "fields": ["id"],
+      "access": "full",
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "user_id": "item-1",
+      "fields": ["id"],
+      "access": "full"
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": ["studies"]
+    },
+    "http": "GET",
+    "response": "json"
+  }
+]

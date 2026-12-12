@@ -1,0 +1,27 @@
+[
+  {
+    "path": "services/credits/student_programme",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "sslRequired": false,
+      "administrativeOnly": true
+    },
+    "params": { "students_programme_id": "item-1" }
+  },
+  {
+    "path": "services/credits/used_sum",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": false,
+      "scopes": ["studies"]
+    },
+    "params": { "students_programme_id": "item-1" },
+    "token": { "token": "access", "secret": "access-secret" }
+  }
+]

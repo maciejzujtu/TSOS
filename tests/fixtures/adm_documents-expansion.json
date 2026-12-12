@@ -1,0 +1,80 @@
+[
+  {
+    "path": "services/adm_documents/document",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "sslRequired": true,
+      "scopes": ["adm_documents"]
+    },
+    "params": { "id": "item-1", "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/adm_documents/generate_code",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "sslRequired": true,
+      "scopes": ["adm_documents"]
+    },
+    "params": { "id": "item-1", "lang": "pl" },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/adm_documents/get_upd",
+    "method": "GET",
+    "response": "text",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["adm_documents"]
+    },
+    "params": { "adm_document_id": "item-1" },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/adm_documents/get_upo",
+    "method": "GET",
+    "response": "text",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["adm_documents"]
+    },
+    "params": { "adm_document_id": "item-1" },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/adm_documents/receive",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "sslRequired": true,
+      "scopes": ["adm_documents"]
+    },
+    "params": { "id": "item-1", "code": "item-1" },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/adm_documents/user_documents",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "sslRequired": true,
+      "scopes": ["adm_documents"]
+    },
+    "params": { "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  }
+]

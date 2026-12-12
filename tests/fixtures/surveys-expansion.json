@@ -1,0 +1,116 @@
+[
+  {
+    "path": "services/surveys/fill_out",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["surveys_filling"]
+    },
+    "params": { "survey_id": "item-1", "answers": "{\"q\":\"a\"}", "comment": "item-1" },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/surveys/survey",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "required", "token": "required", "sslRequired": true },
+    "params": { "survey_id": "item-1", "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/surveys/surveys",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "required", "token": "required", "sslRequired": true },
+    "params": { "survey_ids": ["1", "2"], "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/surveys/surveys_about_me",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["surveys_reports"]
+    },
+    "params": { "term_ids": ["1", "2"], "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/surveys/surveys_to_fill",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["surveys_filling"]
+    },
+    "params": { "include_filled_out": false, "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/surveys/fill_out2",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["surveys_filling"]
+    },
+    "params": {
+      "survey_id": "item-1",
+      "answers": "{\"q\":{\"answers\":[\"a\"],\"comment\":null}}",
+      "comment": "item-1"
+    },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/surveys/survey2",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "required", "token": "required", "sslRequired": true },
+    "params": { "survey_id": "item-1", "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/surveys/surveys2",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "required", "token": "required", "sslRequired": true },
+    "params": { "survey_ids": ["1", "2"], "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/surveys/surveys_about_me2",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["surveys_reports"]
+    },
+    "params": { "term_ids": ["1", "2"], "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/surveys/surveys_to_fill2",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["surveys_filling"]
+    },
+    "params": { "include_filled_out": false, "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  }
+]

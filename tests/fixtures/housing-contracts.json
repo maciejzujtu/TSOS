@@ -1,0 +1,596 @@
+[
+  {
+    "method": "getAllocationPeriod",
+    "path": "services/housing/allocation_period",
+    "options": {
+      "allocationPeriodId": "item-1",
+      "fields": ["id"]
+    },
+    "params": {
+      "allocation_period_id": "item-1",
+      "fields": ["id"]
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "ignored",
+      "token": "ignored",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getAllocationPeriodIndex",
+    "path": "services/housing/allocation_period_index",
+    "options": {
+      "fields": ["id"],
+      "asObject": false
+    },
+    "params": {
+      "fields": ["id"],
+      "as_object": false
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "ignored",
+      "token": "ignored",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getAllocationPeriods",
+    "path": "services/housing/allocation_periods",
+    "options": {
+      "allocationPeriodIds": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "params": {
+      "allocation_period_ids": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "ignored",
+      "token": "ignored",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getAssignment",
+    "path": "services/housing/assignment",
+    "options": {
+      "assignmentId": "item-1",
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "assignment_id": "item-1",
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": ["dorm_admin"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "extendAssignment",
+    "path": "services/housing/assignment_extend",
+    "options": {
+      "assignmentId": "item-1",
+      "newExpiryDate": "item-1",
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "assignment_id": "item-1",
+      "new_expiry_date": "item-1"
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": ["dorm_admin"]
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "getAssignments",
+    "path": "services/housing/assignments",
+    "options": {
+      "assignmentIds": ["item-1", "item-2"],
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "assignment_ids": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": ["dorm_admin"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "checkIn",
+    "path": "services/housing/check_in",
+    "options": {
+      "assignmentId": "item-1",
+      "dormroomId": "item-1",
+      "checkInDate": "item-1",
+      "checkOutDate": "item-1",
+      "residentTypeId": "item-1",
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "assignment_id": "item-1",
+      "dormroom_id": "item-1",
+      "check_in_date": "item-1",
+      "check_out_date": "item-1",
+      "resident_type_id": "item-1"
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": ["dorm_admin"]
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "checkOut",
+    "path": "services/housing/check_out",
+    "options": {
+      "residenceId": "item-1",
+      "checkOutDate": "item-1",
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "residence_id": "item-1",
+      "check_out_date": "item-1"
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": ["dorm_admin"]
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "getDormitories",
+    "path": "services/housing/dormitories",
+    "options": {
+      "dormitoryIds": ["item-1", "item-2"],
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "dormitory_ids": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "optional",
+      "token": "optional",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getDormitory",
+    "path": "services/housing/dormitory",
+    "options": {
+      "dormitoryId": "item-1",
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "dormitory_id": "item-1",
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "optional",
+      "token": "optional",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getDormitoryIndex",
+    "path": "services/housing/dormitory_index",
+    "options": {
+      "fields": ["id"],
+      "asObject": false,
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "fields": ["id"],
+      "as_object": false
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "optional",
+      "token": "optional",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getDormitoryUser",
+    "path": "services/housing/dormitory_user",
+    "options": {
+      "userId": "item-1",
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "user_id": "item-1",
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": ["dorm_admin"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getDormitoryUsers",
+    "path": "services/housing/dormitory_users",
+    "options": {
+      "userIds": ["item-1", "item-2"],
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "user_ids": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": ["dorm_admin"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getDormroom",
+    "path": "services/housing/dormroom",
+    "options": {
+      "dormroomId": "item-1",
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "dormroom_id": "item-1",
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": ["dorm_admin"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getDormroomType",
+    "path": "services/housing/dormroom_type",
+    "options": {
+      "dormroomTypeId": "item-1",
+      "fields": ["id"]
+    },
+    "params": {
+      "dormroom_type_id": "item-1",
+      "fields": ["id"]
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "ignored",
+      "token": "ignored",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getDormroomTypeIndex",
+    "path": "services/housing/dormroom_type_index",
+    "options": {
+      "fields": ["id"],
+      "asObject": false
+    },
+    "params": {
+      "fields": ["id"],
+      "as_object": false
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "ignored",
+      "token": "ignored",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getDormroomTypes",
+    "path": "services/housing/dormroom_types",
+    "options": {
+      "dormroomTypeIds": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "params": {
+      "dormroom_type_ids": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "ignored",
+      "token": "ignored",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getDormrooms",
+    "path": "services/housing/dormrooms",
+    "options": {
+      "dormroomIds": ["item-1", "item-2"],
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "dormroom_ids": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": ["dorm_admin"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getResidence",
+    "path": "services/housing/residence",
+    "options": {
+      "residenceId": "item-1",
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "residence_id": "item-1",
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": ["dorm_admin"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getResidences",
+    "path": "services/housing/residences",
+    "options": {
+      "residenceIds": ["item-1", "item-2"],
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "residence_ids": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": ["dorm_admin"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getResidentType",
+    "path": "services/housing/resident_type",
+    "options": {
+      "residentTypeId": "item-1",
+      "fields": ["id"]
+    },
+    "params": {
+      "resident_type_id": "item-1",
+      "fields": ["id"]
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "ignored",
+      "token": "ignored",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getResidentTypeIndex",
+    "path": "services/housing/resident_type_index",
+    "options": {
+      "fields": ["id"],
+      "asObject": false
+    },
+    "params": {
+      "fields": ["id"],
+      "as_object": false
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "ignored",
+      "token": "ignored",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getResidentTypes",
+    "path": "services/housing/resident_types",
+    "options": {
+      "residentTypeIds": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "params": {
+      "resident_type_ids": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "ignored",
+      "token": "ignored",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getUnusedAssignmentIds",
+    "path": "services/housing/unused_assignment_ids",
+    "options": {
+      "allocationPeriodId": "item-1",
+      "dormitoryId": "item-1",
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "allocation_period_id": "item-1",
+      "dormitory_id": "item-1"
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": ["dorm_admin"]
+    },
+    "http": "GET",
+    "response": "json"
+  }
+]

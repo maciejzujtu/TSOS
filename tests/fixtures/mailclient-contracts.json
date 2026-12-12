@@ -1,0 +1,764 @@
+[
+  {
+    "key": "attachment",
+    "method": "getAttachment",
+    "path": "services/mailclient/attachment",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "attachment_id",
+        "option": "attachmentId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MailclientAttachmentField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "attachments",
+    "method": "getAttachments",
+    "path": "services/mailclient/attachments",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "attachment_ids",
+        "option": "attachmentIds",
+        "type": "readonly UsosId[]",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MailclientAttachmentField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "caseCategory",
+    "method": "getCaseCategory",
+    "path": "services/mailclient/case_category",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "optional",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "case_category_id",
+        "option": "caseCategoryId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MailclientCaseCategoryField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "casesCategories",
+    "method": "getCaseCategories",
+    "path": "services/mailclient/cases_categories",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "optional",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "active_only",
+        "option": "activeOnly",
+        "type": "boolean",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MailclientCaseCategoryEmailField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "copyMessage",
+    "method": "copyMessage",
+    "path": "services/mailclient/copy_message",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "message_id",
+        "option": "messageId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "createAndSendMessage",
+    "method": "createAndSendMessage",
+    "path": "services/mailclient/create_and_send_message",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "optional",
+    "admin": false,
+    "https": true,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "subject",
+        "option": "subject",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "content",
+        "option": "content",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "lang",
+        "option": "lang",
+        "type": "\"pl\" | \"en\"",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "primary_group_ids",
+        "option": "primaryGroupIds",
+        "type": "readonly string[]",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "custom_group_ids",
+        "option": "customGroupIds",
+        "type": "readonly UsosId[]",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "user_ids",
+        "option": "userIds",
+        "type": "readonly UsosId[]",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "emails",
+        "option": "emails",
+        "type": "readonly string[]",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "send_summary",
+        "option": "sendSummary",
+        "type": "boolean",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "send_to_myself",
+        "option": "sendToMyself",
+        "type": "boolean",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "content_format",
+        "option": "contentFormat",
+        "type": "MailclientContentFormat",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "createMessage",
+    "method": "createMessage",
+    "path": "services/mailclient/create_message",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "subject",
+        "option": "subject",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "from_inst_address_id",
+        "option": "fromInstAddressId",
+        "type": "UsosId | null",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "content",
+        "option": "content",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "content_format",
+        "option": "contentFormat",
+        "type": "MailclientContentFormat",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "send_summary",
+        "option": "sendSummary",
+        "type": "boolean",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "send_to_myself",
+        "option": "sendToMyself",
+        "type": "boolean",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "attachments_lifetime",
+        "option": "attachmentsLifetime",
+        "type": "number",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "deleteAttachments",
+    "method": "deleteAttachments",
+    "path": "services/mailclient/delete_attachments",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "attachment_ids",
+        "option": "attachmentIds",
+        "type": "readonly UsosId[]",
+        "required": true,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "deleteMessages",
+    "method": "deleteMessages",
+    "path": "services/mailclient/delete_messages",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "message_ids",
+        "option": "messageIds",
+        "type": "readonly UsosId[]",
+        "required": true,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "message",
+    "method": "getMessage",
+    "path": "services/mailclient/message",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "optional",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "message_id",
+        "option": "messageId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MailclientMessageField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "messageAddressLimit",
+    "method": "getMessageAddressLimit",
+    "path": "services/mailclient/message_address_limit",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "optional",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": []
+  },
+  {
+    "key": "messages",
+    "method": "getMessages",
+    "path": "services/mailclient/messages",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "message_ids",
+        "option": "messageIds",
+        "type": "readonly UsosId[]",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MailclientMessagePrimaryField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "putAttachment",
+    "method": "putAttachment",
+    "path": "services/mailclient/put_attachment",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "message_id",
+        "option": "messageId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "data",
+        "option": "data",
+        "type": "Blob",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "filename",
+        "option": "filename",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "content_type",
+        "option": "contentType",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "description",
+        "option": "description",
+        "type": "string",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "recipients",
+    "method": "getRecipients",
+    "path": "services/mailclient/recipients",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "optional",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "message_id",
+        "option": "messageId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MailclientRecipientField[]",
+        "required": true,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "recipientsGroup",
+    "method": "getRecipientsGroup",
+    "path": "services/mailclient/recipients_group",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "message_id",
+        "option": "messageId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MailclientRecipientsGroupField[]",
+        "required": true,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "refreshRecipients",
+    "method": "refreshRecipients",
+    "path": "services/mailclient/refresh_recipients",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "optional",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "message_id",
+        "option": "messageId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "email_source",
+        "option": "emailSource",
+        "type": "MailclientEmailSource",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "retrySendMessage",
+    "method": "retrySendMessage",
+    "path": "services/mailclient/retry_send_message",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "message_id",
+        "option": "messageId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "lang",
+        "option": "lang",
+        "type": "\"pl\" | \"en\"",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "sendMessage",
+    "method": "sendMessage",
+    "path": "services/mailclient/send_message",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "optional",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "message_id",
+        "option": "messageId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "lang",
+        "option": "lang",
+        "type": "\"pl\" | \"en\"",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "updateAttachment",
+    "method": "updateAttachment",
+    "path": "services/mailclient/update_attachment",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "attachment_id",
+        "option": "attachmentId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "description",
+        "option": "description",
+        "type": "string",
+        "required": true,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "updateMessage",
+    "method": "updateMessage",
+    "path": "services/mailclient/update_message",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "message_id",
+        "option": "messageId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "subject",
+        "option": "subject",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "from_inst_address_id",
+        "option": "fromInstAddressId",
+        "type": "UsosId | null",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "content",
+        "option": "content",
+        "type": "string",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "content_format",
+        "option": "contentFormat",
+        "type": "MailclientContentFormat",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "send_summary",
+        "option": "sendSummary",
+        "type": "boolean",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "send_to_myself",
+        "option": "sendToMyself",
+        "type": "boolean",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "attachments_lifetime",
+        "option": "attachmentsLifetime",
+        "type": "number",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "updateRecipientsGroup",
+    "method": "updateRecipientsGroup",
+    "path": "services/mailclient/update_recipients_group",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "optional",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "message_id",
+        "option": "messageId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "primary_group_ids",
+        "option": "primaryGroupIds",
+        "type": "readonly string[]",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "custom_group_ids",
+        "option": "customGroupIds",
+        "type": "readonly UsosId[]",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "user_ids",
+        "option": "userIds",
+        "type": "readonly UsosId[]",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "emails",
+        "option": "emails",
+        "type": "readonly string[]",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "strict",
+        "option": "strict",
+        "type": "boolean",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "user",
+    "method": "getUserMessages",
+    "path": "services/mailclient/user",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "required",
+    "admin": false,
+    "https": false,
+    "scopes": ["mailclient"],
+    "arguments": [
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly MailclientMessagePrimaryField[]",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "status",
+        "option": "status",
+        "type": "readonly MailclientMessageStatus[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  }
+]

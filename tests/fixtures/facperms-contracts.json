@@ -1,0 +1,192 @@
+[
+  {
+    "method": "delete",
+    "path": "services/facperms/delete",
+    "options": {
+      "fpclassId": "item-1",
+      "userId": "item-1",
+      "facId": "item-1"
+    },
+    "params": {
+      "fpclass_id": "item-1",
+      "user_id": "item-1",
+      "fac_id": "item-1"
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "getEffectiveFacultyIds",
+    "path": "services/facperms/effective_fac_ids",
+    "options": {
+      "fpclassId": "item-1",
+      "userId": "item-1"
+    },
+    "params": {
+      "fpclass_id": "item-1",
+      "user_id": "item-1"
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getPermissionClass",
+    "path": "services/facperms/fpclass",
+    "options": {
+      "fpclassId": "item-1",
+      "fields": ["id"]
+    },
+    "params": {
+      "fpclass_id": "item-1",
+      "fields": ["id"]
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getPermissionClassIndex",
+    "path": "services/facperms/fpclass_index",
+    "options": {
+      "fields": ["id"]
+    },
+    "params": {
+      "fields": ["id"]
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getPermissionClasses",
+    "path": "services/facperms/fpclasses",
+    "options": {
+      "fpclassIds": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "params": {
+      "fpclass_ids": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "hasFacultyPermission",
+    "path": "services/facperms/has_facperm",
+    "options": {
+      "fpclassId": "item-1",
+      "facultyId": "item-1",
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "fpclass_id": "item-1",
+      "faculty_id": "item-1"
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": true,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "replace",
+    "path": "services/facperms/replace",
+    "options": {
+      "fpclassId": "item-1",
+      "userId": "item-1",
+      "facId": "item-1",
+      "withSubfaculties": false,
+      "autoRemoveRedundant": false
+    },
+    "params": {
+      "fpclass_id": "item-1",
+      "user_id": "item-1",
+      "fac_id": "item-1",
+      "with_subfaculties": false,
+      "auto_remove_redundant": false
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "getSelect",
+    "path": "services/facperms/select",
+    "options": {
+      "fields": ["id"],
+      "fpclassIds": ["item-1", "item-2"],
+      "userIds": ["item-1", "item-2"],
+      "facIds": ["item-1", "item-2"]
+    },
+    "params": {
+      "fields": ["id"],
+      "fpclass_ids": ["item-1", "item-2"],
+      "user_ids": ["item-1", "item-2"],
+      "fac_ids": ["item-1", "item-2"]
+    },
+    "hasToken": false,
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "administrativeOnly": true,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  }
+]

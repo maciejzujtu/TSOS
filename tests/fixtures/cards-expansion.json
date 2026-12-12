@@ -1,0 +1,154 @@
+[
+  {
+    "path": "services/cards/card",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "sslRequired": false,
+      "administrativeOnly": true
+    },
+    "params": { "contact_chip_uid": "chip-1", "fields": ["id"] }
+  },
+  {
+    "path": "services/cards/check_orders_status",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "sslRequired": true,
+      "administrativeOnly": true
+    },
+    "params": {}
+  },
+  {
+    "path": "services/cards/make_mcard_order",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["cards"]
+    },
+    "params": {},
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/cards/mark_student_card_prolonged",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "sslRequired": true,
+      "administrativeOnly": true
+    },
+    "params": { "date_prolonged": "item-1", "id": "card-1" }
+  },
+  {
+    "path": "services/cards/mcard",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["cards"]
+    },
+    "params": { "fields": ["orders"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/cards/mcard2",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["cards"]
+    },
+    "params": { "fields": ["orders"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/cards/mcard_order",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["cards"]
+    },
+    "params": { "order_id": "item-1", "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/cards/mcard_order2",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["cards"]
+    },
+    "params": { "order_id": "item-1", "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/cards/revoke_mcard",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["cards"]
+    },
+    "params": { "order_id": "item-1" },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/cards/student_card_data",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "sslRequired": true,
+      "administrativeOnly": true
+    },
+    "params": { "fields": ["card"], "id": "card-1" }
+  },
+  {
+    "path": "services/cards/user",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": false,
+      "scopes": ["cards"]
+    },
+    "params": {},
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/cards/user_cards",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["cards"]
+    },
+    "params": { "fields": ["card"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  }
+]

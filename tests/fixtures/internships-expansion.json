@@ -1,0 +1,58 @@
+[
+  {
+    "path": "services/internships/create_company",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "sslRequired": true,
+      "administrativeOnly": true
+    },
+    "params": {
+      "name_pl": "item-1",
+      "country": "item-1",
+      "name_en": "item-1",
+      "nip": "item-1",
+      "parent_company_id": "item-1",
+      "www": "item-1",
+      "email": "item-1",
+      "street": "item-1",
+      "building_number": "item-1",
+      "apartment_number": "item-1",
+      "postal_code": "item-1",
+      "foreign_postal_code": "item-1",
+      "city": "item-1",
+      "phone_number": "item-1",
+      "fac_id": "item-1"
+    }
+  },
+  {
+    "path": "services/internships/update_company",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "sslRequired": true,
+      "administrativeOnly": true
+    },
+    "params": {
+      "company_id": "item-1",
+      "name_pl": "item-1",
+      "name_en": "item-1",
+      "nip": "item-1",
+      "parent_company_id": "item-1",
+      "www": "item-1",
+      "email": "item-1",
+      "street": "item-1",
+      "building_number": "item-1",
+      "apartment_number": "item-1",
+      "postal_code": "item-1",
+      "foreign_postal_code": "item-1",
+      "city": "item-1",
+      "country": "item-1",
+      "phone_number": "item-1"
+    }
+  }
+]

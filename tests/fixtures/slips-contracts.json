@@ -1,0 +1,833 @@
+[
+  {
+    "method": "addQuestion",
+    "path": "services/slips/add_question",
+    "options": {
+      "tplId": "item-1",
+      "question": "item-1",
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "tpl_id": "item-1",
+      "question": "item-1"
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips_admin"]
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "createTemplate",
+    "path": "services/slips/create_template",
+    "options": {
+      "facId": "item-1",
+      "name": "item-1",
+      "lang": "pl",
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "fac_id": "item-1",
+      "name": "item-1",
+      "lang": "pl"
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips_admin"]
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "deleteQuestion",
+    "path": "services/slips/delete_question",
+    "options": {
+      "questionId": "item-1",
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "question_id": "item-1"
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips_admin"]
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "deleteSlip",
+    "path": "services/slips/delete_slip",
+    "options": {
+      "slipId": "item-1",
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "slip_id": "item-1"
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips"]
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "deleteTemplate",
+    "path": "services/slips/delete_template",
+    "options": {
+      "tplId": "item-1",
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "tpl_id": "item-1"
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips_admin"]
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "issueSlip",
+    "path": "services/slips/issue_slip",
+    "options": {
+      "tplId": "item-1",
+      "clientUserId": "item-1",
+      "studentProgrammeId": "item-1",
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "tpl_id": "item-1",
+      "client_user_id": "item-1",
+      "student_programme_id": "item-1"
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips"]
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "getQuestion",
+    "path": "services/slips/question",
+    "options": {
+      "questionId": "item-1",
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "question_id": "item-1",
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getQuestions",
+    "path": "services/slips/questions",
+    "options": {
+      "questionIds": ["item-1", "item-2"],
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "question_ids": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "searchAnswerer",
+    "path": "services/slips/search_answerer",
+    "options": {
+      "lang": "pl",
+      "fields": ["id"],
+      "query": "item-1",
+      "num": 2,
+      "start": 0,
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "lang": "pl",
+      "fields": ["id"],
+      "query": "item-1",
+      "num": 2,
+      "start": 0
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "searchIssuer",
+    "path": "services/slips/search_issuer",
+    "options": {
+      "lang": "pl",
+      "fields": ["id"],
+      "query": "item-1",
+      "num": 2,
+      "start": 0,
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "lang": "pl",
+      "fields": ["id"],
+      "query": "item-1",
+      "num": 2,
+      "start": 0
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "searchSlips",
+    "path": "services/slips/search_slips",
+    "options": {
+      "langpref": "pl",
+      "fields": ["id"],
+      "tplFields": ["id"],
+      "myRole": ["issuer"],
+      "issuedBy": ["item-1", "item-2"],
+      "issuedFor": ["item-1", "item-2"],
+      "state": ["active"],
+      "tplIds": ["item-1", "item-2"],
+      "facIds": ["item-1", "item-2"],
+      "programmeIds": ["item-1", "item-2"],
+      "num": 2,
+      "start": 0,
+      "orderBy": ["-date_created"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "langpref": "pl",
+      "fields": ["id"],
+      "tpl_fields": ["id"],
+      "my_role": ["issuer"],
+      "issued_by": ["item-1", "item-2"],
+      "issued_for": ["item-1", "item-2"],
+      "state": ["active"],
+      "tpl_ids": ["item-1", "item-2"],
+      "fac_ids": ["item-1", "item-2"],
+      "programme_ids": ["item-1", "item-2"],
+      "num": 2,
+      "start": 0,
+      "order_by": ["-date_created"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "searchTemplates",
+    "path": "services/slips/search_templates",
+    "options": {
+      "langpref": "pl",
+      "query": "item-1",
+      "fields": ["id"],
+      "issuableOnly": false,
+      "editableOnly": false,
+      "facIds": ["item-1", "item-2"],
+      "num": 2,
+      "start": 0,
+      "orderBy": ["name"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "langpref": "pl",
+      "query": "item-1",
+      "fields": ["id"],
+      "issuable_only": false,
+      "editable_only": false,
+      "fac_ids": ["item-1", "item-2"],
+      "num": 2,
+      "start": 0,
+      "order_by": ["name"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getSlip",
+    "path": "services/slips/slip",
+    "options": {
+      "slipId": "item-1",
+      "fields": ["id"],
+      "tplFields": ["id"],
+      "ctplFields": ["id"],
+      "ctplQFields": ["id"],
+      "sqFields": ["id"],
+      "sqQFields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "slip_id": "item-1",
+      "fields": ["id"],
+      "tpl_fields": ["id"],
+      "ctpl_fields": ["id"],
+      "ctpl_q_fields": ["id"],
+      "sq_fields": ["id"],
+      "sq_q_fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getSlipQuestion",
+    "path": "services/slips/slipquestion",
+    "options": {
+      "sqId": "item-1",
+      "fields": ["id"],
+      "slipFields": ["id"],
+      "questionFields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "sq_id": "item-1",
+      "fields": ["id"],
+      "slip_fields": ["id"],
+      "question_fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getSlipQuestions",
+    "path": "services/slips/slipquestions",
+    "options": {
+      "sqIds": ["item-1", "item-2"],
+      "fields": ["id"],
+      "questionFields": ["id"],
+      "slipFields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "sq_ids": ["item-1", "item-2"],
+      "fields": ["id"],
+      "question_fields": ["id"],
+      "slip_fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getSlips",
+    "path": "services/slips/slips",
+    "options": {
+      "slipIds": ["item-1", "item-2"],
+      "fields": ["id"],
+      "tplFields": ["id"],
+      "ctplFields": ["id"],
+      "ctplQFields": ["id"],
+      "sqFields": ["id"],
+      "sqQFields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "slip_ids": ["item-1", "item-2"],
+      "fields": ["id"],
+      "tpl_fields": ["id"],
+      "ctpl_fields": ["id"],
+      "ctpl_q_fields": ["id"],
+      "sq_fields": ["id"],
+      "sq_q_fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getTemplate",
+    "path": "services/slips/template",
+    "options": {
+      "tplId": "item-1",
+      "fields": ["id"],
+      "questionFields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "tpl_id": "item-1",
+      "fields": ["id"],
+      "question_fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getTemplates",
+    "path": "services/slips/templates",
+    "options": {
+      "tplIds": ["item-1", "item-2"],
+      "fields": ["id"],
+      "questionFields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "tpl_ids": ["item-1", "item-2"],
+      "fields": ["id"],
+      "question_fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getToBeAnswered",
+    "path": "services/slips/to_be_answered",
+    "options": {
+      "langpref": "pl",
+      "unansweredBefore": "item-1",
+      "answerFilter": "item-1",
+      "fields": ["id"],
+      "questionFields": ["id"],
+      "slipFields": ["id"],
+      "num": 2,
+      "start": 0,
+      "orderBy": ["slip.date_created"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "langpref": "pl",
+      "unanswered_before": "item-1",
+      "answer_filter": "item-1",
+      "fields": ["id"],
+      "question_fields": ["id"],
+      "slip_fields": ["id"],
+      "num": 2,
+      "start": 0,
+      "order_by": ["slip.date_created"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips"]
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getTrigger",
+    "path": "services/slips/trigger",
+    "options": {
+      "triggerId": "item-1",
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "trigger_id": "item-1",
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getTriggerIndex",
+    "path": "services/slips/trigger_index",
+    "options": {
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "getTriggers",
+    "path": "services/slips/triggers",
+    "options": {
+      "triggerIds": ["item-1", "item-2"],
+      "fields": ["id"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "trigger_ids": ["item-1", "item-2"],
+      "fields": ["id"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "optional",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  },
+  {
+    "method": "updateQuestion",
+    "path": "services/slips/update_question",
+    "options": {
+      "questionId": "item-1",
+      "question": "item-1",
+      "descForAnswerers": "item-1",
+      "isMeaningChanged": false,
+      "answerers": ["item-1", "item-2"],
+      "isIncludedByDefault": false,
+      "canClientAnswer": false,
+      "canIssuersAnswer": false,
+      "canIssuersAssignAnswerers": false,
+      "isObsolete": false,
+      "regexpCleared": "item-1",
+      "regexpRejected": "item-1",
+      "quickAnswers": "item-1",
+      "triggerIds": ["item-1", "item-2"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "question_id": "item-1",
+      "question": "item-1",
+      "desc_for_answerers": "item-1",
+      "is_meaning_changed": false,
+      "answerers": ["item-1", "item-2"],
+      "is_included_by_default": false,
+      "can_client_answer": false,
+      "can_issuers_answer": false,
+      "can_issuers_assign_answerers": false,
+      "is_obsolete": false,
+      "regexp_cleared": "item-1",
+      "regexp_rejected": "item-1",
+      "quick_answers": "item-1",
+      "trigger_ids": ["item-1", "item-2"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips_admin"]
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "updateSlip",
+    "path": "services/slips/update_slip",
+    "options": {
+      "slipId": "item-1",
+      "state": "active",
+      "studentProgrammeId": "item-1",
+      "issuersComment": "item-1",
+      "questionIds": ["item-1", "item-2"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "slip_id": "item-1",
+      "state": "active",
+      "student_programme_id": "item-1",
+      "issuers_comment": "item-1",
+      "question_ids": ["item-1", "item-2"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips"]
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "updateSlipQuestion",
+    "path": "services/slips/update_slipquestion",
+    "options": {
+      "sqId": "item-1",
+      "answer": "item-1",
+      "extraAnswerers": ["item-1", "item-2"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "sq_id": "item-1",
+      "answer": "item-1",
+      "extra_answerers": ["item-1", "item-2"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips"]
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "updateTemplate",
+    "path": "services/slips/update_template",
+    "options": {
+      "tplId": "item-1",
+      "facId": "item-1",
+      "name": "item-1",
+      "lang": "pl",
+      "state": "active",
+      "descForIssuers": "item-1",
+      "questionsOrder": ["item-1", "item-2"],
+      "connectedTplIds": ["item-1", "item-2"],
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": {
+      "tpl_id": "item-1",
+      "fac_id": "item-1",
+      "name": "item-1",
+      "lang": "pl",
+      "state": "active",
+      "desc_for_issuers": "item-1",
+      "questions_order": ["item-1", "item-2"],
+      "connected_tpl_ids": ["item-1", "item-2"]
+    },
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": ["slips_admin"]
+    },
+    "http": "POST",
+    "response": "json"
+  },
+  {
+    "method": "getUserRoles",
+    "path": "services/slips/user_roles",
+    "options": {
+      "accessToken": {
+        "token": "access",
+        "secret": "access-secret"
+      }
+    },
+    "params": null,
+    "hasToken": true,
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "administrativeOnly": false,
+      "sslRequired": false,
+      "scopes": []
+    },
+    "http": "GET",
+    "response": "json"
+  }
+]

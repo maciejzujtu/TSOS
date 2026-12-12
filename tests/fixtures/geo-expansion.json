@@ -1,0 +1,65 @@
+[
+  {
+    "path": "services/geo/building",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "ignored", "token": "ignored", "sslRequired": false },
+    "params": { "building_id": "item-1", "fields": ["id"] }
+  },
+  {
+    "path": "services/geo/building2",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "ignored", "token": "ignored", "sslRequired": false },
+    "params": { "building_id": "item-1", "langpref": "pl", "fields": ["id"] }
+  },
+  {
+    "path": "services/geo/building_index",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "ignored", "token": "ignored", "sslRequired": false },
+    "params": { "fields": ["id"], "fac_ids": ["1", "2"] }
+  },
+  {
+    "path": "services/geo/buildings",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "ignored", "token": "ignored", "sslRequired": false },
+    "params": { "building_ids": ["1", "2"], "fields": ["id"] }
+  },
+  {
+    "path": "services/geo/buildings2",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "ignored", "token": "ignored", "sslRequired": false },
+    "params": { "building_ids": ["1", "2"], "langpref": "pl", "fields": ["id"] }
+  },
+  {
+    "path": "services/geo/room",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "optional", "token": "optional", "sslRequired": false },
+    "params": { "room_id": "item-1", "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/geo/rooms",
+    "method": "GET",
+    "response": "json",
+    "auth": { "consumer": "optional", "token": "optional", "sslRequired": false },
+    "params": { "room_ids": ["1", "2"], "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/geo/staticmap",
+    "method": "GET",
+    "response": "arrayBuffer",
+    "auth": {
+      "consumer": "required",
+      "token": "ignored",
+      "sslRequired": false,
+      "administrativeOnly": true
+    },
+    "params": { "lat": 50.0, "long": 20.0, "zoom": 0, "width": 1, "height": 800 }
+  }
+]

@@ -1,0 +1,457 @@
+[
+  {
+    "key": "blob",
+    "method": "getBlob",
+    "path": "services/blobbox/blob",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "ignored",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "blob_id",
+        "option": "blobId",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly BlobboxBlobField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "blobs",
+    "method": "getBlobs",
+    "path": "services/blobbox/blobs",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "ignored",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "blob_ids",
+        "option": "blobIds",
+        "type": "readonly string[]",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly BlobboxBlobField[]",
+        "required": true,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "chmod",
+    "method": "chmod",
+    "path": "services/blobbox/chmod",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "ignored",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "blob_id",
+        "option": "blobId",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "read_access",
+        "option": "readAccess",
+        "type": "BlobboxReadAccess | \"skip\"",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "min_age",
+        "option": "minAge",
+        "type": "BlobboxAge | \"skip\"",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "max_age",
+        "option": "maxAge",
+        "type": "BlobboxAge | \"skip\"",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "consumer",
+    "method": "getConsumerUsage",
+    "path": "services/blobbox/consumer",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "ignored",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly BlobboxStorageUsageField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "delete",
+    "method": "deleteBlobs",
+    "path": "services/blobbox/delete",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "ignored",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "blob_ids",
+        "option": "blobIds",
+        "type": "readonly string[]",
+        "required": true,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "get",
+    "method": "getContents",
+    "path": "services/blobbox/get",
+    "http": "GET",
+    "response": "arrayBuffer",
+    "consumer": "required",
+    "token": "ignored",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "blob_id",
+        "option": "blobId",
+        "type": "string",
+        "required": true,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "inspectBlob",
+    "method": "inspectBlob",
+    "path": "services/blobbox/inspect_blob",
+    "http": "GET",
+    "response": "json",
+    "consumer": "optional",
+    "token": "ignored",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "blob_id",
+        "option": "blobId",
+        "type": "string",
+        "required": true,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "put",
+    "method": "put",
+    "path": "services/blobbox/put",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "optional",
+    "admin": true,
+    "https": true,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "data",
+        "option": "data",
+        "type": "Blob",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "read_access",
+        "option": "readAccess",
+        "type": "BlobboxReadAccess",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "min_age",
+        "option": "minAge",
+        "type": "BlobboxAge",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "max_age",
+        "option": "maxAge",
+        "type": "BlobboxAge",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "putBase64",
+    "method": "putBase64",
+    "path": "services/blobbox/put_base64",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "optional",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "data",
+        "option": "data",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "read_access",
+        "option": "readAccess",
+        "type": "BlobboxReadAccess",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "min_age",
+        "option": "minAge",
+        "type": "BlobboxAge",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "max_age",
+        "option": "maxAge",
+        "type": "BlobboxAge",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "putSha1",
+    "method": "putSha1",
+    "path": "services/blobbox/put_sha1",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "optional",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "sha1",
+        "option": "sha1",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "datasize",
+        "option": "datasize",
+        "type": "number",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "read_access",
+        "option": "readAccess",
+        "type": "BlobboxReadAccess",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "min_age",
+        "option": "minAge",
+        "type": "BlobboxAge",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "max_age",
+        "option": "maxAge",
+        "type": "BlobboxAge",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "putText",
+    "method": "putText",
+    "path": "services/blobbox/put_text",
+    "http": "POST",
+    "response": "json",
+    "consumer": "required",
+    "token": "optional",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "data",
+        "option": "data",
+        "type": "string",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "read_access",
+        "option": "readAccess",
+        "type": "BlobboxReadAccess",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "min_age",
+        "option": "minAge",
+        "type": "BlobboxAge",
+        "required": false,
+        "json": false
+      },
+      {
+        "wire": "max_age",
+        "option": "maxAge",
+        "type": "BlobboxAge",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "putUnsigned",
+    "method": "putUnsigned",
+    "path": "services/blobbox/put_unsigned",
+    "http": "POST",
+    "response": "json",
+    "consumer": "ignored",
+    "token": "ignored",
+    "admin": false,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "data",
+        "option": "data",
+        "type": "Blob",
+        "required": true,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "user",
+    "method": "getUserUsage",
+    "path": "services/blobbox/user",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "ignored",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "user_id",
+        "option": "userId",
+        "type": "UsosId",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly BlobboxStorageUsageField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "users",
+    "method": "getUsersUsage",
+    "path": "services/blobbox/users",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "ignored",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "user_ids",
+        "option": "userIds",
+        "type": "readonly UsosId[]",
+        "required": true,
+        "json": false
+      },
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly BlobboxStorageUsageField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  },
+  {
+    "key": "usersAll",
+    "method": "getAllUsersUsage",
+    "path": "services/blobbox/users_all",
+    "http": "GET",
+    "response": "json",
+    "consumer": "required",
+    "token": "ignored",
+    "admin": true,
+    "https": false,
+    "scopes": [],
+    "arguments": [
+      {
+        "wire": "fields",
+        "option": "fields",
+        "type": "readonly BlobboxStorageUsageField[]",
+        "required": false,
+        "json": false
+      }
+    ]
+  }
+]

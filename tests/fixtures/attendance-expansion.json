@@ -1,0 +1,159 @@
+[
+  {
+    "path": "services/attendance/attendance_list2",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["staff_perspective"]
+    },
+    "params": { "list_id": "item-1", "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/attendance/attendance_lists2",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["staff_perspective"]
+    },
+    "params": { "list_ids": ["1", "2"], "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/attendance/attendance_summaries",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["staff_perspective"]
+    },
+    "params": { "course_unit_id": "item-1", "student_ids": ["1", "2"], "fields": ["attendances"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/attendance/course_unit",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["staff_perspective"]
+    },
+    "params": { "course_unit_id": "item-1", "general_only": false, "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/attendance/create_from_tt2",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["staff_perspective"]
+    },
+    "params": {
+      "course_unit_id": "item-1",
+      "group_numbers": [1, 2],
+      "default_mode": "remote",
+      "dry_run": false
+    },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/attendance/delete_attendance",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["staff_perspective"]
+    },
+    "params": { "list_id": "item-1", "student_id": "item-1" },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/attendance/group2",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["staff_perspective"]
+    },
+    "params": { "course_unit_id": "item-1", "group_number": 0, "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/attendance/student_attendances",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["staff_perspective"]
+    },
+    "params": { "course_unit_id": "item-1", "student_id": "item-1", "fields": ["attendance"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/attendance/update_attendances",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["staff_perspective"]
+    },
+    "params": {
+      "list_id": "item-1",
+      "attendance_mode": "remote",
+      "target_group": "unknown_status"
+    },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/attendance/update_student_attendances",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["staff_perspective"]
+    },
+    "params": {
+      "course_unit_id": "item-1",
+      "attendance_mode": "presence",
+      "student_id": "item-1",
+      "target_lists": "unknown_status"
+    },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/attendance/user2",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["staff_perspective"]
+    },
+    "params": { "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  }
+]

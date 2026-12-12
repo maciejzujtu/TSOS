@@ -1,0 +1,95 @@
+[
+  {
+    "path": "services/csgroups/create",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["studies", "mailclient"]
+    },
+    "params": {
+      "name": "Example group",
+      "primary_group_ids": ["1", "2"],
+      "custom_group_ids": ["1", "2"],
+      "user_ids": ["1", "2"],
+      "emails": ["1", "2"],
+      "strict": false
+    },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/csgroups/custom_group",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["studies", "mailclient"]
+    },
+    "params": { "custom_group_id": "item-1", "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/csgroups/custom_groups",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["studies", "mailclient"]
+    },
+    "params": { "custom_group_ids": ["1", "2"], "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/csgroups/delete",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["studies", "mailclient"]
+    },
+    "params": { "custom_group_ids": ["1", "2"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/csgroups/update",
+    "method": "POST",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["studies", "mailclient"]
+    },
+    "params": {
+      "custom_group_id": "item-1",
+      "name": "Example group",
+      "primary_group_ids": ["1", "2"],
+      "custom_group_ids": ["1", "2"],
+      "user_ids": ["1", "2"],
+      "emails": ["1", "2"],
+      "strict": false
+    },
+    "token": { "token": "access", "secret": "access-secret" }
+  },
+  {
+    "path": "services/csgroups/user",
+    "method": "GET",
+    "response": "json",
+    "auth": {
+      "consumer": "required",
+      "token": "required",
+      "sslRequired": true,
+      "scopes": ["studies", "mailclient"]
+    },
+    "params": { "fields": ["id"] },
+    "token": { "token": "access", "secret": "access-secret" }
+  }
+]
