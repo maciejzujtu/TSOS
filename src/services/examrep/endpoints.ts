@@ -1,13 +1,26 @@
+import type {
+    ExamrepCourseEdition2Params,
+    ExamrepCourseEdition2Result,
+    ExamrepCourseEditionParams,
+    ExamrepCourseEditionResult,
+    ExamrepExamParams,
+    ExamrepExamResult,
+    ExamrepExamSessionParams,
+    ExamrepExamSessionResult,
+    ExamrepUser2Params,
+    ExamrepUser2Result,
+    ExamrepUserParams,
+    ExamrepUserResult,
+} from "@/services/examrep/types"
 import type { EndpointDefinition } from '@/core/endpoint'
-import type { ExamrepCourseEdition2Params, ExamrepCourseEdition2Result, ExamrepCourseEditionParams, ExamrepCourseEditionResult, ExamrepExamParams, ExamrepExamResult, ExamrepExamSessionParams, ExamrepExamSessionResult, ExamrepUser2Params, ExamrepUserParams } from '@/services/examrep/types'
 
 export interface ExamrepEndpoints {
     courseEdition: EndpointDefinition<ExamrepCourseEditionParams, ExamrepCourseEditionResult>
     courseEdition2: EndpointDefinition<ExamrepCourseEdition2Params, ExamrepCourseEdition2Result>
     exam: EndpointDefinition<ExamrepExamParams, ExamrepExamResult>
     examSession: EndpointDefinition<ExamrepExamSessionParams, ExamrepExamSessionResult>
-    user: EndpointDefinition<ExamrepUserParams, Record<string, unknown>>
-    user2: EndpointDefinition<ExamrepUser2Params, Record<string, unknown>>
+    user: EndpointDefinition<ExamrepUserParams, ExamrepUserResult>
+    user2: EndpointDefinition<ExamrepUser2Params, ExamrepUser2Result>
 }
 
 export const examrepEndpoints: ExamrepEndpoints = {

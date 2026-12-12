@@ -1,6 +1,19 @@
+import type {
+    ExamrepCourseEdition2Options,
+    ExamrepCourseEdition2Result,
+    ExamrepCourseEditionOptions,
+    ExamrepCourseEditionResult,
+    ExamrepExamOptions,
+    ExamrepExamResult,
+    ExamrepExamSessionOptions,
+    ExamrepExamSessionResult,
+    ExamrepUser2Options,
+    ExamrepUser2Result,
+    ExamrepUserOptions,
+    ExamrepUserResult,
+} from "@/services/examrep/types"
 import type { RequestExecutor } from '@/core/requester'
 import { examrepEndpoints } from '@/services/examrep/endpoints'
-import type { ExamrepCourseEdition2Options, ExamrepCourseEdition2Result, ExamrepCourseEditionOptions, ExamrepCourseEditionResult, ExamrepExamOptions, ExamrepExamResult, ExamrepExamSessionOptions, ExamrepExamSessionResult, ExamrepUser2Options, ExamrepUserOptions } from '@/services/examrep/types'
 
 export class ExamrepService {
     public constructor(private readonly request: RequestExecutor) {}
@@ -53,7 +66,7 @@ export class ExamrepService {
     }
 
     /** Get exams and grades related to given course edition */
-    public async getUser(options: ExamrepUserOptions): Promise<Record<string, unknown>> {
+    public async getUser(options: ExamrepUserOptions): Promise<ExamrepUserResult> {
         return await this.request.request(examrepEndpoints.user, {
             params: {
                 term_ids: options.termIds,
@@ -64,7 +77,7 @@ export class ExamrepService {
     }
 
     /** Get exams and grades related to given course edition */
-    public async getUser2(options: ExamrepUser2Options = {}): Promise<Record<string, unknown>> {
+    public async getUser2(options: ExamrepUser2Options = {}): Promise<ExamrepUser2Result> {
         return await this.request.request(examrepEndpoints.user2, {
             params: {
                 fields: options.fields,
