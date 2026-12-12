@@ -306,9 +306,10 @@ export const crstestsEndpoints: CrstestsEndpoints = {
         method: "GET",
         response: "json",
         auth: {
-            consumer: "optional",
-            token: "optional",
-            sslRequired: false,
+            consumer: "required",
+            token: "required",
+            sslRequired: true,
+            scopes: ["crstests"],
         },
     },
     /** Create a FolderNode @beta  */
@@ -425,9 +426,10 @@ export const crstestsEndpoints: CrstestsEndpoints = {
         method: "GET",
         response: "json",
         auth: {
-            consumer: "optional",
-            token: "optional",
-            sslRequired: false,
+            consumer: "required",
+            token: "required",
+            sslRequired: true,
+            scopes: ["crstests"],
         },
     },
     /** Get a GradeNode. @beta  */
@@ -448,9 +450,10 @@ export const crstestsEndpoints: CrstestsEndpoints = {
         method: "GET",
         response: "json",
         auth: {
-            consumer: "optional",
-            token: "optional",
-            sslRequired: false,
+            consumer: "required",
+            token: "required",
+            sslRequired: true,
+            scopes: ["crstests"],
         },
     },
     /** Get groups of a test. @beta  */
@@ -553,9 +556,10 @@ export const crstestsEndpoints: CrstestsEndpoints = {
         method: "GET",
         response: "json",
         auth: {
-            consumer: "optional",
-            token: "optional",
-            sslRequired: false,
+            consumer: "required",
+            token: "required",
+            sslRequired: true,
+            scopes: ["crstests"],
         },
     },
     /** Get student's tests. @beta  */
@@ -670,9 +674,10 @@ export const crstestsEndpoints: CrstestsEndpoints = {
         method: "GET",
         response: "json",
         auth: {
-            consumer: "optional",
-            token: "optional",
-            sslRequired: false,
+            consumer: "required",
+            token: "required",
+            sslRequired: true,
+            scopes: ["crstests"],
         },
     },
     /** Remove ReadPerm. @beta  */
