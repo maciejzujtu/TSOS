@@ -1,18 +1,44 @@
+import type {
+    Examrep2ClassGroupParams,
+    Examrep2ClassGroupResult,
+    Examrep2ExamineeParams,
+    Examrep2ExamineeResult,
+    Examrep2ExamrepParams,
+    Examrep2ExamrepResult,
+    Examrep2ExamrepSessionAccessParams,
+    Examrep2ExamrepSessionAccessResult,
+    Examrep2ExamrepSessionParams,
+    Examrep2ExamrepSessionResult,
+    Examrep2ExamrepTypeParams,
+    Examrep2ExamrepTypeResult,
+    Examrep2GradeTypeParams,
+    Examrep2GradeTypeResult,
+    Examrep2GradeValueParams,
+    Examrep2GradeValueResult,
+    Examrep2GraderParams,
+    Examrep2GraderResult,
+    Examrep2StudentGradeParams,
+    Examrep2StudentGradeResult,
+    Examrep2StudentGradesParams,
+    Examrep2StudentGradesResult,
+    Examrep2UpdateStudentGradeParams,
+    Examrep2UserGradeParams,
+    Examrep2UserGradeResult,
+} from "@/services/examrep2/types"
 import type { EndpointDefinition } from '@/core/endpoint'
-import type { Examrep2ClassGroupParams, Examrep2ClassGroupResult, Examrep2ExamineeParams, Examrep2ExamrepParams, Examrep2ExamrepResult, Examrep2ExamrepSessionAccessParams, Examrep2ExamrepSessionAccessResult, Examrep2ExamrepSessionParams, Examrep2ExamrepSessionResult, Examrep2ExamrepTypeParams, Examrep2ExamrepTypeResult, Examrep2GradeTypeParams, Examrep2GradeTypeResult, Examrep2GradeValueParams, Examrep2GradeValueResult, Examrep2GraderParams, Examrep2StudentGradeParams, Examrep2StudentGradeResult, Examrep2StudentGradesParams, Examrep2UpdateStudentGradeParams, Examrep2UserGradeParams, Examrep2UserGradeResult } from '@/services/examrep2/types'
 
 export interface Examrep2Endpoints {
     classGroup: EndpointDefinition<Examrep2ClassGroupParams, Examrep2ClassGroupResult>
-    examinee: EndpointDefinition<Examrep2ExamineeParams, Record<string, unknown>[]>
+    examinee: EndpointDefinition<Examrep2ExamineeParams, Examrep2ExamineeResult>
     examrep: EndpointDefinition<Examrep2ExamrepParams, Examrep2ExamrepResult>
     examrepSession: EndpointDefinition<Examrep2ExamrepSessionParams, Examrep2ExamrepSessionResult>
     examrepSessionAccess: EndpointDefinition<Examrep2ExamrepSessionAccessParams, Examrep2ExamrepSessionAccessResult[]>
     examrepType: EndpointDefinition<Examrep2ExamrepTypeParams, Examrep2ExamrepTypeResult>
     gradeType: EndpointDefinition<Examrep2GradeTypeParams, Examrep2GradeTypeResult>
     gradeValue: EndpointDefinition<Examrep2GradeValueParams, Examrep2GradeValueResult>
-    grader: EndpointDefinition<Examrep2GraderParams, Record<string, unknown>[]>
+    grader: EndpointDefinition<Examrep2GraderParams, Examrep2GraderResult>
     studentGrade: EndpointDefinition<Examrep2StudentGradeParams, Examrep2StudentGradeResult>
-    studentGrades: EndpointDefinition<Examrep2StudentGradesParams, Record<string, unknown>[]>
+    studentGrades: EndpointDefinition<Examrep2StudentGradesParams, Examrep2StudentGradesResult>
     updateStudentGrade: EndpointDefinition<Examrep2UpdateStudentGradeParams, Record<string, never>>
     userGrade: EndpointDefinition<Examrep2UserGradeParams, Examrep2UserGradeResult>
 }

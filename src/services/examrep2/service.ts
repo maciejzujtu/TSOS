@@ -1,6 +1,32 @@
+import type {
+    Examrep2ClassGroupOptions,
+    Examrep2ClassGroupResult,
+    Examrep2ExamineeOptions,
+    Examrep2ExamineeResult,
+    Examrep2ExamrepOptions,
+    Examrep2ExamrepResult,
+    Examrep2ExamrepSessionAccessOptions,
+    Examrep2ExamrepSessionAccessResult,
+    Examrep2ExamrepSessionOptions,
+    Examrep2ExamrepSessionResult,
+    Examrep2ExamrepTypeOptions,
+    Examrep2ExamrepTypeResult,
+    Examrep2GradeTypeOptions,
+    Examrep2GradeTypeResult,
+    Examrep2GradeValueOptions,
+    Examrep2GradeValueResult,
+    Examrep2GraderOptions,
+    Examrep2GraderResult,
+    Examrep2StudentGradeOptions,
+    Examrep2StudentGradeResult,
+    Examrep2StudentGradesOptions,
+    Examrep2StudentGradesResult,
+    Examrep2UpdateStudentGradeOptions,
+    Examrep2UserGradeOptions,
+    Examrep2UserGradeResult,
+} from "@/services/examrep2/types"
 import type { RequestExecutor } from '@/core/requester'
 import { examrep2Endpoints } from '@/services/examrep2/endpoints'
-import type { Examrep2ClassGroupOptions, Examrep2ClassGroupResult, Examrep2ExamineeOptions, Examrep2ExamrepOptions, Examrep2ExamrepResult, Examrep2ExamrepSessionAccessOptions, Examrep2ExamrepSessionAccessResult, Examrep2ExamrepSessionOptions, Examrep2ExamrepSessionResult, Examrep2ExamrepTypeOptions, Examrep2ExamrepTypeResult, Examrep2GradeTypeOptions, Examrep2GradeTypeResult, Examrep2GradeValueOptions, Examrep2GradeValueResult, Examrep2GraderOptions, Examrep2StudentGradeOptions, Examrep2StudentGradeResult, Examrep2StudentGradesOptions, Examrep2UpdateStudentGradeOptions, Examrep2UserGradeOptions, Examrep2UserGradeResult } from '@/services/examrep2/types'
 
 export class Examrep2Service {
     public constructor(private readonly request: RequestExecutor) {}
@@ -19,7 +45,7 @@ export class Examrep2Service {
     }
 
     /** Get exam reports that allows access token issuer to update grades of given student */
-    public async getExaminee(options: Examrep2ExamineeOptions): Promise<Record<string, unknown>[]> {
+    public async getExaminee(options: Examrep2ExamineeOptions): Promise<Examrep2ExamineeResult> {
         return await this.request.request(examrep2Endpoints.examinee, {
             params: {
                 user_id: options.userId,
@@ -100,7 +126,7 @@ export class Examrep2Service {
     }
 
     /** Get exam reports that access token issuer has access */
-    public async getGrader(options: Examrep2GraderOptions = {}): Promise<Record<string, unknown>[]> {
+    public async getGrader(options: Examrep2GraderOptions = {}): Promise<Examrep2GraderResult> {
         return await this.request.request(examrep2Endpoints.grader, {
             params: {
                 only_writable: options.onlyWritable,
@@ -125,7 +151,7 @@ export class Examrep2Service {
     }
 
     /** Get information about all user's grade from single exam report */
-    public async getStudentGrades(options: Examrep2StudentGradesOptions): Promise<Record<string, unknown>[]> {
+    public async getStudentGrades(options: Examrep2StudentGradesOptions): Promise<Examrep2StudentGradesResult> {
         return await this.request.request(examrep2Endpoints.studentGrades, {
             params: {
                 examrep_id: options.examrepId,

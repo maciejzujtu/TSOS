@@ -1,11 +1,15 @@
-import type { AccessTokenCredentials } from '@/core/auth'
-import type { Language } from '@/types/common'
+import type { AccessTokenCredentials } from "@/core/auth"
+import type { CourseEdition, CourseUnit } from "@/services/courses/types"
+import type { ExamGroup } from "@/services/exams/types"
+import type { ClassGroup } from "@/services/groups/types"
+import type { User2 } from "@/services/users/types"
+import type { LangDict, UsosId } from "@/types/common"
 
 /** The USOS API may return additional installation-specific fields. */
 export type Examrep2ClassGroupFields = "class_group" | "grades" | `${string}[${string}]`
 export interface Examrep2ClassGroupResult {
-    "class_group"?: unknown
-    "grades"?: unknown
+    class_group?: ClassGroup
+    grades?: Examrep2StudentGradeResult[]
 }
 
 export interface Examrep2ClassGroupParams {
@@ -38,18 +42,31 @@ export interface Examrep2ExamineeOptions {
     accessToken?: AccessTokenCredentials
 }
 
-export type Examrep2ExamrepFields = "id" | "description" | "counts_into_average" | "grade_type" | "is_general_report" | "sessions" | "edit_access" | "course_edition" | "course_unit" | "active_sessions" | `${string}[${string}]`
+export type Examrep2ExamrepFields =
+    | "id"
+    | "description"
+    | "counts_into_average"
+    | "grade_type"
+    | "is_general_report"
+    | "sessions"
+    | "edit_access"
+    | "course_edition"
+    | "course_unit"
+    | "active_sessions"
+    | `${string}[${string}]`
 export interface Examrep2ExamrepResult {
-    "id"?: unknown
-    "description"?: unknown
-    "counts_into_average"?: unknown
-    "grade_type"?: unknown
-    "is_general_report"?: unknown
-    "sessions"?: unknown
-    "edit_access"?: unknown
-    "course_edition"?: unknown
-    "course_unit"?: unknown
-    "active_sessions"?: unknown
+    [field: string]: unknown
+    id?: UsosId
+    description?: LangDict
+    counts_into_average?: boolean
+    grade_type?: Examrep2GradeTypeResult
+    is_general_report?: boolean
+    sessions?: Examrep2ExamrepSessionResult[]
+    /** Described only as an access flag; its representation is unspecified. */
+    edit_access?: unknown
+    course_edition?: CourseEdition
+    course_unit?: CourseUnit | null
+    active_sessions?: Examrep2ExamrepSessionResult[]
 }
 
 export interface Examrep2ExamrepParams {
@@ -64,19 +81,32 @@ export interface Examrep2ExamrepOptions {
     accessToken?: AccessTokenCredentials
 }
 
-export type Examrep2ExamrepSessionFields = "examrep_id" | "number" | "status" | "description" | "deadline" | "is_open" | "is_acquisition_date_required" | "all_grades" | "issuer_grade" | "read_access" | "write_access" | `${string}[${string}]`
+export type Examrep2ExamrepSessionFields =
+    | "examrep_id"
+    | "number"
+    | "status"
+    | "description"
+    | "deadline"
+    | "is_open"
+    | "is_acquisition_date_required"
+    | "all_grades"
+    | "issuer_grade"
+    | "read_access"
+    | "write_access"
+    | `${string}[${string}]`
 export interface Examrep2ExamrepSessionResult {
-    "examrep_id"?: unknown
-    "number"?: unknown
-    "status"?: unknown
-    "description"?: unknown
-    "deadline"?: unknown
-    "is_open"?: unknown
-    "is_acquisition_date_required"?: unknown
-    "all_grades"?: unknown
-    "issuer_grade"?: unknown
-    "read_access"?: unknown
-    "write_access"?: unknown
+    examrep_id?: UsosId
+    number?: number
+    /** Upstream does not specify the status representation or possible values. */
+    status?: unknown
+    description?: LangDict
+    deadline?: string
+    is_open?: boolean
+    is_acquisition_date_required?: boolean
+    all_grades?: Examrep2StudentGradeResult[]
+    issuer_grade?: Examrep2UserGradeResult | null
+    read_access?: Examrep2ExamrepSessionAccessResult[]
+    write_access?: Examrep2ExamrepSessionAccessResult[]
 }
 
 export interface Examrep2ExamrepSessionParams {
@@ -93,12 +123,17 @@ export interface Examrep2ExamrepSessionOptions {
     accessToken?: AccessTokenCredentials
 }
 
-export type Examrep2ExamrepSessionAccessFields = "cause" | "groups" | "exam_groups" | "unassigned" | `${string}[${string}]`
+export type Examrep2ExamrepSessionAccessFields =
+    | "cause"
+    | "groups"
+    | "exam_groups"
+    | "unassigned"
+    | `${string}[${string}]`
 export interface Examrep2ExamrepSessionAccessResult {
-    "cause"?: unknown
-    "groups"?: unknown
-    "exam_groups"?: unknown
-    "unassigned"?: unknown
+    cause?: "coordinator" | "lecturer" | "examiner"
+    groups?: ClassGroup[]
+    exam_groups?: ExamGroup[]
+    unassigned?: boolean
 }
 
 export interface Examrep2ExamrepSessionAccessParams {
@@ -119,9 +154,9 @@ export interface Examrep2ExamrepSessionAccessOptions {
 
 export type Examrep2ExamrepTypeFields = "id" | "name" | "grade_type" | `${string}[${string}]`
 export interface Examrep2ExamrepTypeResult {
-    "id"?: unknown
-    "name"?: unknown
-    "grade_type"?: unknown
+    id?: UsosId
+    name?: LangDict
+    grade_type?: Examrep2GradeTypeResult
 }
 
 export interface Examrep2ExamrepTypeParams {
@@ -138,9 +173,9 @@ export interface Examrep2ExamrepTypeOptions {
 
 export type Examrep2GradeTypeFields = "id" | "name" | "values" | `${string}[${string}]`
 export interface Examrep2GradeTypeResult {
-    "id"?: unknown
-    "name"?: unknown
-    "values"?: unknown
+    id?: UsosId
+    name?: LangDict
+    values?: Examrep2GradeValueResult[]
 }
 
 export interface Examrep2GradeTypeParams {
@@ -155,14 +190,21 @@ export interface Examrep2GradeTypeOptions {
     accessToken?: AccessTokenCredentials
 }
 
-export type Examrep2GradeValueFields = "grade_type" | "order_key" | "symbol" | "passes" | "decimal_value" | "name" | `${string}[${string}]`
+export type Examrep2GradeValueFields =
+    | "grade_type"
+    | "order_key"
+    | "symbol"
+    | "passes"
+    | "decimal_value"
+    | "name"
+    | `${string}[${string}]`
 export interface Examrep2GradeValueResult {
-    "grade_type"?: unknown
-    "order_key"?: unknown
-    "symbol"?: unknown
-    "passes"?: unknown
-    "decimal_value"?: unknown
-    "name"?: unknown
+    grade_type?: Examrep2GradeTypeResult
+    order_key?: number
+    symbol?: string
+    passes?: boolean
+    decimal_value?: number | null
+    name?: LangDict
 }
 
 export interface Examrep2GradeValueParams {
@@ -195,20 +237,34 @@ export interface Examrep2GraderOptions {
     accessToken?: AccessTokenCredentials
 }
 
-export type Examrep2StudentGradeFields = "grade_value" | "comment" | "private_comment" | "user" | "grader" | "last_updated" | "is_editable" | "resignation" | "inactive_links" | "why_cannot_edit" | "date_acquisition" | "examrep_session" | `${string}[${string}]`
+export type Examrep2StudentGradeFields =
+    | "grade_value"
+    | "comment"
+    | "private_comment"
+    | "user"
+    | "grader"
+    | "last_updated"
+    | "is_editable"
+    | "resignation"
+    | "inactive_links"
+    | "why_cannot_edit"
+    | "date_acquisition"
+    | "examrep_session"
+    | `${string}[${string}]`
 export interface Examrep2StudentGradeResult {
-    "grade_value"?: unknown
-    "comment"?: unknown
-    "private_comment"?: unknown
-    "user"?: unknown
-    "grader"?: unknown
-    "last_updated"?: unknown
-    "is_editable"?: unknown
-    "resignation"?: unknown
-    "inactive_links"?: unknown
-    "why_cannot_edit"?: unknown
-    "date_acquisition"?: unknown
-    "examrep_session"?: unknown
+    [field: string]: unknown
+    grade_value?: Examrep2GradeValueResult | null
+    comment?: string
+    private_comment?: string
+    user?: User2
+    grader?: User2 | null
+    last_updated?: string | null
+    is_editable?: boolean
+    resignation?: boolean
+    inactive_links?: boolean
+    why_cannot_edit?: "resignation" | "inactive_links" | "inactive_links_only"
+    date_acquisition?: string | null
+    examrep_session?: Examrep2ExamrepSessionResult
 }
 
 export interface Examrep2StudentGradeParams {
@@ -267,13 +323,19 @@ export interface Examrep2UpdateStudentGradeOptions {
     accessToken?: AccessTokenCredentials
 }
 
-export type Examrep2UserGradeFields = "grade_value" | "comment" | "user" | "grader" | "last_updated" | `${string}[${string}]`
+export type Examrep2UserGradeFields =
+    | "grade_value"
+    | "comment"
+    | "user"
+    | "grader"
+    | "last_updated"
+    | `${string}[${string}]`
 export interface Examrep2UserGradeResult {
-    "grade_value"?: unknown
-    "comment"?: unknown
-    "user"?: unknown
-    "grader"?: unknown
-    "last_updated"?: unknown
+    grade_value?: Examrep2GradeValueResult | null
+    comment?: string
+    user?: User2
+    grader?: User2 | null
+    last_updated?: string | null
 }
 
 export interface Examrep2UserGradeParams {
@@ -289,3 +351,7 @@ export interface Examrep2UserGradeOptions {
     /** Overrides the token in the client context when this endpoint accepts one. */
     accessToken?: AccessTokenCredentials
 }
+
+export type Examrep2ExamineeResult = Examrep2ExamrepResult[]
+export type Examrep2GraderResult = Examrep2ExamrepResult[]
+export type Examrep2StudentGradesResult = Examrep2StudentGradeResult[]
