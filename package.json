@@ -15,6 +15,7 @@
   "files": [
     "dist",
     "README.md",
+    "CONTRIBUTING.md",
     "docs"
   ],
   "engines": {
@@ -39,6 +40,7 @@
   ],
   "license": "MIT",
   "scripts": {
+    "audit:endpoints": "node scripts/audit-endpoints.mjs",
     "build": "npm run clean && tsc --project tsconfig.build.json && tsc-alias --project tsconfig.build.json --resolve-full-paths --resolve-full-extension .js",
     "clean": "node scripts/clean-dist.mjs",
     "pack:check": "npm run build && npm pack --dry-run --ignore-scripts",
