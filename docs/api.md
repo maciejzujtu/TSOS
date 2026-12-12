@@ -2,7 +2,7 @@
 
 This document describes the TSOS client, authentication models, errors, and supported modules. Detailed endpoint documentation is available on the [official USOS API website](https://apps.usos.uj.edu.pl/developers/api/).
 
-The per-method tables cover the six v0.5 services and all 298 expansion methods. See [remaining endpoints](remaining-endpoints.md) for coverage across all services and [contributing](../CONTRIBUTING.md) for implementation rules.
+The per-method tables cover the six v0.5 services and all 298 expansion methods. Use `npm run audit:endpoints` for current path coverage and see [contributing](../CONTRIBUTING.md) for implementation rules.
 
 ## Table of contents
 

@@ -1,8 +1,7 @@
-import { readdir, readFile, writeFile } from "node:fs/promises"
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises"
 
 const root = new URL("../", import.meta.url)
 const baseUrl = "https://apps.usos.uj.edu.pl/"
-const marker = "<!-- endpoint-audit -->"
 const args = process.argv.slice(2)
 
 if (args.some(arg => arg !== "--write")) {
@@ -136,14 +135,11 @@ if (localOnly.length) {
 }
 const report = `${lines.join("\n").trimEnd()}\n`
 if (args.includes("--write")) {
-    const target = new URL("docs/remaining-endpoints.md", root)
-    const document = await readFile(target, "utf8")
-    const position = document.indexOf(marker)
-    if (position < 0) {
-        throw new Error("Endpoint audit marker is missing; document was not changed")
-    }
-    await writeFile(target, `${document.slice(0, position)}${marker}\n\n${report}`)
-    console.log(`Updated docs/remaining-endpoints.md: ${implemented}/${remotePaths.size} defined, ${missing.length} missing`)
+    const cacheDirectory = new URL(".agent-cache/docs/", root)
+    const target = new URL("endpoint-audit.md", cacheDirectory)
+    await mkdir(cacheDirectory, { recursive: true })
+    await writeFile(target, report)
+    console.log(`Saved .agent-cache/docs/endpoint-audit.md: ${implemented}/${remotePaths.size} defined, ${missing.length} missing`)
 } else {
     console.log(report)
 }

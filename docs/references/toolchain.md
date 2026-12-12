@@ -26,7 +26,7 @@ Use `npm ci` for a fresh checkout. Existing node_modules can be reused for docum
 | Documentation only | Check content, local links/anchors, stated commands and sources; check ignores/package list if caching changes |
 | Source code | `npm run typecheck`, `npm test`, `npm run build` |
 | Exports, dependencies, build, release | Above plus `npm run pack:check`, `npm run test:package` |
-| Endpoint coverage | `npm run audit:endpoints -- --write`; review generated inventory |
+| Endpoint coverage | `npm run audit:endpoints`; optional `-- --write` saves an ignored report in `.agent-cache/docs/endpoint-audit.md` |
 
 `npm test` covers flat `tests/client`, `tests/core`, and `tests/services` globs. `test:package` builds and runs a separate packed-package installation test. `pack:check` builds before dry-run packing. For documentation-only packaging inspection, `npm pack --dry-run --ignore-scripts --json` lists the package without invoking prepack or rebuilding artifacts.
 

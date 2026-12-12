@@ -119,10 +119,7 @@ Start with the [documentation map](docs/index.md) for task-specific architecture
 | Document | Scope |
 | --- | --- |
 | [TSOS API Reference](docs/api.md) | Client classes, configuration, authentication, errors, v0.5 methods, and all expansion methods. |
-| [Remaining endpoints](docs/remaining-endpoints.md) | Live UJ coverage audit, current coverage, and future upstream additions. |
 | [Contributing](CONTRIBUTING.md) | Code style, endpoint rules, tests, and development checks. |
-| [Architecture](docs/architecture.md) | Service boundaries, client exposure, transport contracts, and integration ownership. |
-| [Implementation plan](docs/implementation-plan.md) | Completed expansion design, module names, and delivery boundaries. |
 | [USOS API Reference](https://apps.usos.uj.edu.pl/developers/api/) | Authoritative installation-specific endpoint behavior, parameters, scopes, and response fields. |
 
 ## License

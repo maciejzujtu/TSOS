@@ -1,6 +1,6 @@
 # Endpoint module task template
 
-Copy this template to `docs/tasks/<module>.md` when starting a module or feature slice. Replace the placeholders, delete instructions that do not apply, and keep the note concise. Read [architecture](architecture.md), [implementation plan](implementation-plan.md), and [CONTRIBUTING](../CONTRIBUTING.md) first.
+Copy this template to `docs/tasks/<module>.md` when starting a module or feature slice. Replace the placeholders, delete instructions that do not apply, and keep the note concise. Read [CONTRIBUTING](../CONTRIBUTING.md) and the existing module/client code first.
 
 ## Scope
 
@@ -10,7 +10,7 @@ Copy this template to `docs/tasks/<module>.md` when starting a module or feature
 - Exact endpoint paths included:
 - Deferred paths and reason:
 
-The current [endpoint inventory](remaining-endpoints.md) defines missing paths. Scope one module at a time and preserve its existing public methods. When copied under `docs/tasks`, update the relative documentation links for that location.
+Use `npm run audit:endpoints` to identify missing paths. Scope one module at a time and preserve its existing public methods. When copied under `docs/tasks`, update the relative documentation links for that location.
 
 ## Contract review
 

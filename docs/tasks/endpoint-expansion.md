@@ -4,7 +4,7 @@
 
 The 2026-12-01 live UJ audit confirms 593 published methods, 295 existing TSOS definitions, and **298 remaining methods across 28 modules**. Implement all 298, including the nine deprecated methods as explicitly marked compatibility wrappers. This task supersedes their earlier deferral in the design baseline. Preserve the existing 295 methods and client interfaces.
 
-The [implementation plan](../implementation-plan.md) defines public names and client placement. The [architecture](../architecture.md) and [contribution rules](../../CONTRIBUTING.md) govern every addition. Endpoint definitions alone are insufficient: completion includes real methods, precise contracts, useful tests, client/root exports, and API documentation.
+Existing module exports and client constructors define public names and client placement. The [contribution rules](../../CONTRIBUTING.md) govern every addition. Endpoint definitions alone are insufficient: completion includes real methods, precise contracts, useful tests, client/root exports, and API documentation.
 
 ## Ownership and delivery order
 

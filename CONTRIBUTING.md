@@ -1,8 +1,8 @@
 # Contributing to TSOS
 
-TSOS is a typed USOS API wrapper for Node.js 20 and later. Keep each addition small enough to review as one service or one behavior change. Start with the [documentation map](docs/index.md). The [endpoint inventory](docs/remaining-endpoints.md) records coverage; the original expansion is complete.
+TSOS is a typed USOS API wrapper for Node.js 20 and later. Keep each addition small enough to review as one service or one behavior change. Start with the [documentation map](docs/index.md). The original endpoint expansion is complete.
 
-For expansion work, follow the [architecture](docs/architecture.md), [module implementation plan](docs/implementation-plan.md), and [agent task template](docs/agent-task-template.md). They define module boundaries, planned client exposure, delivery slices, and shared integration ownership.
+For expansion work, use the [agent task template](docs/agent-task-template.md), the service structure below, and existing client constructors. Keep one owner per module and coordinate shared client, root-export, common-type, and documentation edits through an integration owner when working concurrently.
 
 Use the [research policy](docs/research-policy.md) and [reviewed USOS sources](docs/references/usos.md) for upstream contracts. The project is UJ-focused today, with future expansion across USOS universities; preserve configurable installation URLs and verify other deployments before claiming support. [Toolchain references](docs/references/toolchain.md) record configured versions and verification boundaries.
 
@@ -45,7 +45,7 @@ Prefer supported replacements over deprecated endpoints. Keep existing deprecate
 ## Integration and tests
 
 - Export the service, endpoints, and public types through its `index.ts` and `src/index.ts`.
-- Attach new services to the client assigned in the implementation plan and initialize them with its requester. New modules with only administrative endpoints belong on `AdminClient`; mixed and ordinary modules belong on `BaseClient`. Preserve existing placements, including `attendance` on `UserClient`. Keep method-level authentication requirements in endpoint definitions, including for services shared by all clients.
+- Attach new services to the appropriate client and initialize them with its requester. New modules with only administrative endpoints belong on `AdminClient`; mixed and ordinary modules belong on `BaseClient`. Preserve existing placements, including `attendance` on `UserClient`. Keep method-level authentication requirements in endpoint definitions, including for services shared by all clients.
 - Add focused tests under `tests/services/<module>.test.ts` using `node:test`, `node:assert/strict`, and `MockRequestExecutor`. Check observable behavior: exact endpoint and wire parameters, defaults, meaningful validation, and token forwarding. Test bodies, headers, serialization, or auth rejection with an injected `fetch` when a recorder alone cannot verify them. No live accounts or network calls in the test suite.
 - For a new service, verify client exposure and root exports. Reuse existing transport tests unless the addition needs a new transport behavior.
 - Document every new public method in `docs/api.md` with its official reference link, HTTP method, auth requirements, important selectors, and unusual response behavior. Update the client service list when adding a service. Refresh the endpoint inventory after implementation.
@@ -67,4 +67,4 @@ npm run pack:check
 npm run test:package
 ```
 
-For endpoint coverage changes, run `npm run audit:endpoints -- --write` and review the updated backlog. The audit reads public metadata from UJ; it is separate from offline CI tests. Documentation-only changes need link and content checks. Never edit `dist` manually, commit credentials, or publish a package as part of routine implementation.
+For endpoint coverage changes, run `npm run audit:endpoints` and review its output. Use `npm run audit:endpoints -- --write` to save the generated report privately in `.agent-cache/docs/endpoint-audit.md` (ignored by Git and excluded from the package). The audit reads public metadata from UJ; it is separate from offline CI tests. Documentation-only changes need link and content checks. Never edit `dist` manually, commit credentials, or publish a package as part of routine implementation.
