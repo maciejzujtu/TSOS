@@ -2,7 +2,7 @@
 
 # TSOS
 
-TSOS is a TypeScript API wrapper for the [USOS API](https://apps.usos.uj.edu.pl/developers/api/). The wrapper provides typed access to supported endpoints, OAuth authentication and structured error handling. As of now the wrapper was only tested and written for Jagiellonian Univeristy's API URL.
+TSOS is a TypeScript API wrapper for the [USOS API](https://apps.usos.uj.edu.pl/developers/api/). The wrapper provides typed access to supported endpoints, OAuth authentication and structured error handling. The SDK currently focuses on Jagiellonian University's installation, with plans to expand across USOS universities. Other installations are not yet verified.
 
 ## Installation
 
@@ -102,7 +102,7 @@ try {
 
 ## Supported installations
 
-TSOS currently exports a single URL installation for Jagiellonian's University but it is possible to use a different installation as a string to use the client.
+UJ is the current verified reference installation. TSOS also exports Warsaw and Wrocław URL constants and accepts another installation URL through `baseUrl`; compatibility with those deployments is not yet verified. Support for more USOS universities is planned.
 
 ```ts
 import { JAGIELLONIAN_UNIVERSITY } from "@maciejzuj/tsos"
@@ -114,9 +114,15 @@ const client = new UsosClient({
 
 ## Documentation
 
+Start with the [documentation map](docs/index.md) for task-specific architecture, research, verification, and upstream references.
+
 | Document | Scope |
 | --- | --- |
-| [TSOS API Reference](docs/api.md) | Client classes, configuration, authentication, errors, and all implemented endpoints. |
+| [TSOS API Reference](docs/api.md) | Client classes, configuration, authentication, errors, v0.5 methods, and all expansion methods. |
+| [Remaining endpoints](docs/remaining-endpoints.md) | Live UJ coverage audit, current coverage, and future upstream additions. |
+| [Contributing](CONTRIBUTING.md) | Code style, endpoint rules, tests, and development checks. |
+| [Architecture](docs/architecture.md) | Service boundaries, client exposure, transport contracts, and integration ownership. |
+| [Implementation plan](docs/implementation-plan.md) | Completed expansion design, module names, and delivery boundaries. |
 | [USOS API Reference](https://apps.usos.uj.edu.pl/developers/api/) | Authoritative installation-specific endpoint behavior, parameters, scopes, and response fields. |
 
 ## License
