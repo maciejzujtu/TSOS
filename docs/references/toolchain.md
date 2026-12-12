@@ -4,7 +4,7 @@ Verified from repository configuration and lockfile on 2026-12-12. These are pro
 
 | Concern | Current configuration | Source |
 | --- | --- | --- |
-| Package | `@maciejzuj/tsos` `0.5.0`, ESM; root export only | [package.json](../../package.json) |
+| Package | `@maciejzuj/tsos` `1.0.0`, ESM; root export only | [package.json](../../package.json) |
 | Runtime | Node.js `>=20`; CI selects Node 20; local setup observed Node `v22.16.0`, npm `11.19.1` | [package.json](../../package.json), [CI](../../.github/workflows/ci.yml) |
 | TypeScript | Declared `^7.0.2`, locked `7.0.2` | [manifest](../../package.json), [lockfile](../../package-lock.json) |
 | Test runner | `esno` declared `^4.8.0`, locked `4.8.0`; Node test/assert APIs | [manifest](../../package.json), [lockfile](../../package-lock.json) |
