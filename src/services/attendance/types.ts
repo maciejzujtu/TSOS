@@ -33,6 +33,8 @@ export type AttendanceListFields =
 export interface GetAttendanceOptions {
     listId: AttendanceListId
     studentIds?: readonly StudentId[]
+    /** Include existing records for students no longer on the list. */
+    includeNonMembers?: boolean
     fields?: readonly AttendanceEntryFields[]
 }
 
@@ -65,6 +67,7 @@ export interface UpdateAttendanceOptions {
 export interface AttendanceParams {
     list_id: AttendanceListId
     student_ids?: readonly StudentId[]
+    include_non_members?: boolean
     fields?: readonly AttendanceEntryFields[]
 }
 

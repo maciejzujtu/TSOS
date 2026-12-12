@@ -24,6 +24,7 @@ export class AttendanceService {
             params: {
                 list_id: options.listId,
                 student_ids: options.studentIds,
+                include_non_members: options.includeNonMembers,
                 fields: options.fields,
             },
         })
