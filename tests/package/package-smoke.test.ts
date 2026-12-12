@@ -45,32 +45,37 @@ test("packed package installs and exposes a mocked public read-only client", () 
     const fixtureDirectory = mkdtempSync(join(tmpdir(), "tsos-package-smoke-"))
 
     try {
-        const packedTarballs = JSON.parse(runNpm([
-            "pack",
-            "--ignore-scripts",
-            "--json",
-            "--pack-destination",
-            fixtureDirectory,
-        ], repositoryRoot)) as PackedTarball[]
+        const packedTarballs = JSON.parse(
+            runNpm(
+                ["pack", "--ignore-scripts", "--json", "--pack-destination", fixtureDirectory],
+                repositoryRoot,
+            ),
+        ) as PackedTarball[]
         assert.equal(packedTarballs.length, 1)
 
         const tarballPath = join(fixtureDirectory, packedTarballs[0]!.filename)
-        writeFileSync(join(fixtureDirectory, "package.json"), JSON.stringify({
-            allowScripts: {},
-            name: "tsos-package-smoke-fixture",
-            private: true,
-            type: "module",
-        }))
-        runNpm([
-            "install",
-            "--ignore-scripts",
-            "--no-audit",
-            "--no-fund",
-            "--no-package-lock",
-            "--no-save",
-            "--offline",
-            tarballPath,
-        ], fixtureDirectory)
+        writeFileSync(
+            join(fixtureDirectory, "package.json"),
+            JSON.stringify({
+                allowScripts: {},
+                name: "tsos-package-smoke-fixture",
+                private: true,
+                type: "module",
+            }),
+        )
+        runNpm(
+            [
+                "install",
+                "--ignore-scripts",
+                "--no-audit",
+                "--no-fund",
+                "--no-package-lock",
+                "--no-save",
+                "--offline",
+                tarballPath,
+            ],
+            fixtureDirectory,
+        )
 
         const installedPackageDirectory = join(
             fixtureDirectory,
@@ -80,12 +85,19 @@ test("packed package installs and exposes a mocked public read-only client", () 
         assert.equal(existsSync(join(installedPackageDirectory, "dist", "index.js")), true)
         assert.equal(existsSync(join(installedPackageDirectory, "src")), false)
 
-        writeFileSync(join(fixtureDirectory, "smoke.mjs"), `
+        writeFileSync(
+            join(fixtureDirectory, "smoke.mjs"),
+            `
 import assert from "node:assert/strict"
 import {
     JAGIELLONIAN_UNIVERSITY,
     UsosClient,
     calendarEndpoints,
+    mobilityEndpoints,
+    housingEndpoints,
+    statementsEndpoints,
+    geoEndpoints,
+    attendanceEndpoints,
     crstestsEndpoints,
     examrepEndpoints,
     examrep2Endpoints,
@@ -105,7 +117,12 @@ import {
 } from ${JSON.stringify(packageMetadata.name)}
 
 assert.equal(Object.keys(calendarEndpoints).length, 2)
-assert.equal(Object.keys(crstestsEndpoints).length, 54)
+assert.equal(Object.keys(mobilityEndpoints).length, 49)
+assert.equal(Object.keys(housingEndpoints).length, 24)
+assert.equal(Object.keys(statementsEndpoints).length, 7)
+assert.equal(Object.keys(geoEndpoints).length, 8)
+assert.equal(Object.keys(attendanceEndpoints).length, 21)
+assert.equal(Object.keys(crstestsEndpoints).length, 55)
 assert.equal(Object.keys(examrepEndpoints).length, 6)
 assert.equal(Object.keys(examrep2Endpoints).length, 13)
 assert.equal(Object.keys(eventsEndpoints).length, 7)
@@ -132,7 +149,15 @@ const client = new UsosClient({
 })
 
 assert.equal(await client.apisrv.getNow(), "2026-08-21 12:00:00")
-`)
+assert.equal(typeof client.mobility.getLearningAgreement, "function")
+assert.equal(typeof client.housing.getDormitory, "function")
+assert.equal(typeof client.geo.getBuilding2, "function")
+const consumer = new UsosClient({ baseUrl: JAGIELLONIAN_UNIVERSITY, consumer: { key: "k", secret: "s" } })
+assert.equal(typeof consumer.asAdministrator().statements.getStatement, "function")
+assert.equal(typeof consumer.asAdministrator().oauth2.getImpersonatedToken, "function")
+assert.equal(typeof consumer.withAccessToken({ token: "t", secret: "s" }).attendance.getAttendanceList2, "function")
+`,
+        )
         execFileSync(process.execPath, ["smoke.mjs"], {
             cwd: fixtureDirectory,
             stdio: "pipe",
