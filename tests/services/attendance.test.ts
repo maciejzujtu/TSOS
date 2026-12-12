@@ -27,6 +27,7 @@ test("Attendance maps all read endpoints", async () => {
         ["services/attendance/attendance", {
             list_id: 10,
             student_ids: [20, "student-21"],
+            include_non_members: undefined,
             fields: ["student", "attendance_mode"],
         }],
         ["services/attendance/attendance_list", {
