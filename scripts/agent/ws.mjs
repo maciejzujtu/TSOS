@@ -111,7 +111,8 @@ function cmdStatus() {
         seams = seamStatus.ok ? ', seams ok' : `, seams: ${seamStatus.problems.join('; ')}`;
       }
     }
-    console.log(`- ${name}: ${branch}${dirty ? ` (${dirty} changed)` : ''}, contract ${loaded ? `${loaded.contract.id} [${loaded.contract.status}]` : 'none'}, ${kit}${seams}`);
+    const landing = ws.manifest.repos[name].landing === 'pr' ? 'lands by pull request' : 'lands by push to main';
+    console.log(`- ${name}: ${branch}${dirty ? ` (${dirty} changed)` : ''}, ${landing}, contract ${loaded ? `${loaded.contract.id} [${loaded.contract.status}]` : 'none'}, ${kit}${seams}`);
   }
 }
 

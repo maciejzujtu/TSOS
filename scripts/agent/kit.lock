@@ -3,17 +3,17 @@
   "kit": "1.0.0",
   "source": {
     "repo": "autismllc/.github",
-    "commit": "30b228b6be30195c091ad8ca61d0f8cc0a53491f"
+    "commit": "9af9f1e9af0bfe7972c21a9a967ae953103f71bb"
   },
-  "syncedAt": "2026-12-31T22:13:29.733Z",
+  "syncedAt": "2026-12-31T22:23:13.154Z",
   "files": {
     "scripts/agent/lib/agent-core.mjs": "b0595c2347c4aaa6c6c3825a080d6a737f8d00d3c68dd2f593c66d4e7edfe7e0",
     "scripts/agent/agent-context.mjs": "d2da020a86cd71079e0137230e362dbd0822b5103882921e89edf8f49f226378",
     "scripts/agent/agent-verify.mjs": "06659df917b0ee3839d48e20f83433c4ecf82e9f28e9cfcdcc46588a92830eee",
     "scripts/agent/agent-hook.mjs": "7d3a80ffba9778179a6ebd694584f87ed5da5bca72f5ea5961b6520e15134c0f",
-    "scripts/agent/ws.mjs": "d652c293be16c74008f4626164e3992b519a19fad8a0bb6dd13b0203b4a436c9",
-    "docs/agent/ORG_RULES.md": "501ccecaceb6ec9c8cab4c36a7ad36f44de827460ce2cde6528e7c0ddea3e93a",
-    "docs/agent/WORKFLOW.md": "9259d394187d6c3ddc350055b405fe9cabac687d5057535b01cc418928fc25c2",
+    "scripts/agent/ws.mjs": "7787b34494cdf8f988f87fabeb78ebe03e9bbca9ea4473720f4fdd97e6c43fc3",
+    "docs/agent/ORG_RULES.md": "776ffa33ee75dfaaf88fcfd1474581c08e9292ab301fb8f34802d6874f34546d",
+    "docs/agent/WORKFLOW.md": "2a9dfb1f98871992da457906ab031b7c7cb5ef117033b7d06de01071f37ae74b",
     ".claude/settings.json": "27e58661de41ef4c6f745a1aca7275dcdf6565f664075b81abc6d8e322050393",
     ".claude/agents/review-boundaries.md": "d9f07f7eab306b1b2d43870cb1459c84efb669d62488c6a091b9614db7a2debf",
     ".claude/agents/review-scope.md": "8e59c801a48d5580a5390dd6a2fe11f3971baf2e349d8d2582ed64b978377f30",

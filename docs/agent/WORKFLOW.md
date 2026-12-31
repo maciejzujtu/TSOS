@@ -72,14 +72,14 @@ node .github/scripts/agent/ws.mjs plan --task "..." \
   --step id=app:repo=novum:areas=screens:after=seam:task-kind=blood
 node .github/scripts/agent/ws.mjs approve --by "Maciej, thread X, date"   # only for breaking seams
 node .github/scripts/agent/ws.mjs start seam              # writes the step's contract in its repo
-node .github/scripts/agent/ws.mjs seam pin engine-api --consumer novum   # after the seam step merges
+node .github/scripts/agent/ws.mjs seam pin engine-api --consumer novum   # after the seam step lands
 node .github/scripts/agent/ws.mjs verify                  # every step's gate, in land order
 node .github/scripts/agent/ws.mjs land --check            # final mode for all steps
 node .github/scripts/agent/ws.mjs issue                   # body for the changeset's GitHub issue
 node .github/scripts/agent/ws.mjs close
 ```
 
-Step ids become contract ids `<changeset>-<step>`; branch name `cs/<changeset>/<step>`. A seam step holds only the contract, its examples and its contract tests. Steps whose `after` are closed may run in parallel, each in its own worktree. Cloud sessions are thrown away: post `ws.mjs issue` output to a GitHub issue labelled `changeset` in the repository of the first step, and restore from its JSON block.
+Step ids become contract ids `<changeset>-<step>`. A step lands as its repository's `landing` says: in TSOS on branch `cs/<changeset>/<step>` with its own pull request, elsewhere as a commit pushed to `main`. A seam step holds only the contract, its examples and its contract tests. Steps whose `after` are closed may run in parallel, each in its own worktree. Cloud sessions are thrown away: post `ws.mjs issue` output to a GitHub issue labelled `changeset` in the repository of the first step, and restore from its JSON block.
 
 ## Delegation and ledger
 
