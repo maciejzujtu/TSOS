@@ -1,0 +1,210 @@
+{
+  "version": 2,
+  "repo": "tsos",
+  "toolchain": {
+    "node": ">=20"
+  },
+  "checks": {
+    "typecheck": {
+      "run": "npm run typecheck"
+    },
+    "test": {
+      "run": "npm test"
+    },
+    "build": {
+      "run": "npm run build"
+    },
+    "pack": {
+      "run": "npm run pack:check"
+    },
+    "package-smoke": {
+      "run": "npm run test:package"
+    }
+  },
+  "areas": {
+    "core": {
+      "summary": "Transport: HTTP, OAuth 1.0a PLAINTEXT signing, parameter serialization, typed errors.",
+      "paths": [
+        "src/core",
+        "src/config"
+      ],
+      "entry": [
+        "src/core",
+        "src/config"
+      ],
+      "docs": [
+        "CONTRIBUTING.md",
+        "docs/references/usos.md"
+      ],
+      "tests": [
+        "tests/core"
+      ],
+      "checks": [
+        "typecheck",
+        "test",
+        "build"
+      ],
+      "uses": {},
+      "rules": [
+        "HTTP, OAuth, serialization and error handling stay in src/core; services never call fetch themselves.",
+        "Use injected fetch in tests; no live network calls.",
+        "Never retry mutations automatically."
+      ],
+      "risk": "high"
+    },
+    "services": {
+      "summary": "One folder per USOS module: types, endpoint definitions, service methods, exports.",
+      "paths": [
+        "src/services",
+        "tests/services",
+        "tests/fixtures",
+        "docs/tasks"
+      ],
+      "entry": [
+        "src/services"
+      ],
+      "docs": [
+        "CONTRIBUTING.md",
+        "docs/api.md",
+        "docs/research-policy.md",
+        "docs/agent-task-template.md"
+      ],
+      "tests": [
+        "tests/services"
+      ],
+      "checks": [
+        "typecheck",
+        "test"
+      ],
+      "uses": {
+        "core": "Services call RequestExecutor; core signs, serializes and raises typed errors."
+      },
+      "rules": [
+        "One contract per USOS module; existing client constructors decide where a service is attached.",
+        "Verify every endpoint against the official UJ reference and apiref/method before modelling it; endpoint names alone prove nothing.",
+        "Preserve public method names, signatures and defaults.",
+        "Fixtures are synthetic: no real accounts, tokens or personal data."
+      ],
+      "risk": "medium"
+    },
+    "clients": {
+      "summary": "Public surface: UsosClient, UserClient, AdminClient, root exports and shared types.",
+      "paths": [
+        "src/client",
+        "src/index.ts",
+        "src/types",
+        "tests/client",
+        "tests/package",
+        "tests/helpers"
+      ],
+      "entry": [
+        "src/index.ts",
+        "src/client"
+      ],
+      "docs": [
+        "docs/api.md"
+      ],
+      "tests": [
+        "tests/client",
+        "tests/package"
+      ],
+      "checks": [
+        "typecheck",
+        "test",
+        "build",
+        "pack",
+        "package-smoke"
+      ],
+      "uses": {
+        "services": "Clients construct services with their requester.",
+        "core": "Clients own the requester configuration."
+      },
+      "rules": [
+        "This is the tsos-sdk seam: removing or changing an export is a breaking change and needs Maciej's approval and a semver major.",
+        "Shared client, root-export and common-type edits belong to the orchestrator when work is concurrent."
+      ],
+      "risk": "high"
+    },
+    "docs": {
+      "summary": "Contributor rules, API reference, research policy, task notes and references.",
+      "paths": [
+        "docs/api.md",
+        "docs/index.md",
+        "docs/references",
+        "docs/research-policy.md",
+        "docs/agent-task-template.md",
+        "CONTRIBUTING.md"
+      ],
+      "entry": [
+        "docs/index.md"
+      ],
+      "docs": [],
+      "tests": [],
+      "checks": [],
+      "uses": {},
+      "rules": [
+        "Durable findings go in docs/references or the module's docs/tasks note; raw evidence stays in .agent-cache/docs/."
+      ],
+      "risk": "low"
+    },
+    "tooling": {
+      "summary": "Endpoint audit and build helper scripts, TypeScript configs.",
+      "paths": [
+        "scripts/audit-endpoints.mjs",
+        "scripts/clean-dist.mjs",
+        "tsconfig.json",
+        "tsconfig.build.json"
+      ],
+      "entry": [
+        "scripts/audit-endpoints.mjs"
+      ],
+      "docs": [
+        "docs/references/toolchain.md"
+      ],
+      "tests": [],
+      "checks": [
+        "typecheck",
+        "build",
+        "pack"
+      ],
+      "uses": {},
+      "rules": [
+        "The endpoint audit reads public UJ metadata only and never needs credentials."
+      ],
+      "risk": "medium"
+    }
+  },
+  "lenses": {
+    "boundaries": [
+      "Transport stays in src/core; service classes use RequestExecutor and map public options to USOS wire names explicitly.",
+      "Endpoint definitions carry reviewed HTTP methods and auth requirements, never ones inferred from the method name."
+    ],
+    "scope": [
+      "Never read .env; the audit and tests use public metadata and synthetic tokens only."
+    ],
+    "tests": [
+      "Service tests check exact endpoint, wire parameters, defaults, validation and token forwarding with MockRequestExecutor."
+    ],
+    "docs": [
+      "Every new public method is documented in docs/api.md with its official reference link, HTTP method and auth."
+    ],
+    "seam": [
+      "Exports from src/index.ts are the tsos-sdk seam consumed by Maius."
+    ]
+  },
+  "seams": {
+    "produces": {
+      "tsos-sdk": {
+        "paths": [
+          "src/index.ts",
+          "src/client",
+          "src/types"
+        ]
+      }
+    }
+  },
+  "protect": [
+    ".gitignore",
+    ".npmrc"
+  ]
+}

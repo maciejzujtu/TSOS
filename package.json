@@ -16,7 +16,8 @@
     "dist",
     "README.md",
     "CONTRIBUTING.md",
-    "docs"
+    "docs",
+    "!docs/agent"
   ],
   "engines": {
     "node": ">=20"
