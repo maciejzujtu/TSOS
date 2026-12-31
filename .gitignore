@@ -11,6 +11,8 @@ main.ts
 !.github/
 !.github/workflows/
 !.github/workflows/*.yml
+!.claude/
+!.codex/
 
 # Disposable upstream documentation; never publish or commit raw evidence.
 /.agent-cache/docs/
