@@ -33,12 +33,13 @@ Rules for every agent in every USiOS repository: Claude, Codex, workers, reviewe
 
 ## Human decisions
 
-Maciej decides: every merge to a default branch; releases (npm publish, Maius deploys, TestFlight and App Store builds); breaking seam changes; anything with real credentials or accounts; new kinds of stored, logged or transmitted student data; kit and rule changes; Blood upgrades; new repositories and seams.
+Maciej decides: every TSOS pull request merge; releases (npm publish, Maius deploys, TestFlight and App Store builds); breaking seam changes; anything with real credentials or accounts; new kinds of stored, logged or transmitted student data; kit and rule changes; Blood upgrades; new repositories and seams.
 
 ## Commits
 
 - End every commit message with `Co-authored-by: Maciej <230854084+maciejzujtu@users.noreply.github.com>`. Use that noreply address, never a personal email.
-- Commit only inside the contract's scope, on a branch, never directly to a default branch.
+- Commit only inside the contract's scope.
+- How work lands is set per repository by `landing` in `workspace.json`. TSOS (`pr`): commit on a branch and open a pull request; Maciej merges it. Novum, Maius and .github (`push`): commit and push straight to `main` once the gate passes, with no branch or pull request.
 
 ## Writing
 
