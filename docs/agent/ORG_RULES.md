@@ -12,7 +12,7 @@ Rules for every agent in every USiOS repository: Claude, Codex, workers, reviewe
 ## Finding context
 
 - Run `node scripts/agent/agent-context.mjs` to list the repo's areas; pass an area or path for its entry points, neighbours, rules and checks. Without a shell, read the area in `docs/agent/map.json`.
-- Read only what the task needs. Search with `agent-context.mjs find TEXT AREA` or `rg` inside one area.
+- Read only what the task needs. Search with `agent-context.mjs find TEXT AREA`, `git grep` or `rg`, inside one area where you can; they skip ignored files. Never run `grep -r` or `find` from a repository root. Open files in `.claude`, `.agents` and `.codex` by their path.
 - Across repositories, use `node scripts/agent/ws.mjs status` from a workspace with all checkouts side by side.
 
 ## Safety
